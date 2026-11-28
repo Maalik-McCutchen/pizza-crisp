@@ -120,6 +120,50 @@ public class UserInterface {
 
     public void addDrink() {
 
+        boolean running = true;
+
+        String size = "";
+
+        while (running) {
+
+            System.out.println();
+            System.out.println("===== SELECT DRINK SIZE =====");
+            System.out.println();
+
+            System.out.println("1. Small - $2.00");
+            System.out.println("2. Medium - $2.50");
+            System.out.println("3. Large - $3.00");
+            System.out.println();
+
+            System.out.print("Enter your choice: ");
+
+            if (!myScanner.hasNextInt()) {
+                System.out.println("\nInvalid selection. Please enter 1, 2, or 3 for drink size");
+                myScanner.nextLine();
+                continue;
+            }
+
+            int choice = myScanner.nextInt();
+
+            switch (choice) {
+                case 1: size = "Small";
+                    running = false;
+                    break;
+
+                case 2: size = "Medium";
+                    running = false;
+                    break;
+
+                case 3: size = "Large";
+                    running = false;
+                    break;
+
+                default:
+                    System.out.println("\nInvalid selection. Please enter 1, 2, or 3 for drink size");
+            }
+
+        }
+
     }
 
     public void addGarlicKnots() {
