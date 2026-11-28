@@ -1,6 +1,7 @@
 package com.pluralsight.ui;
 
 import com.pluralsight.orders.Order;
+import com.pluralsight.products.Drink;
 import com.pluralsight.products.GarlicKnots;
 
 import java.util.Scanner;
@@ -163,6 +164,57 @@ public class UserInterface {
             }
 
         }
+
+        running = true;
+
+        String flavor = "";
+
+        while (running) {
+
+            System.out.println();
+            System.out.println("===== SELECT DRINK FLAVOR =====");
+            System.out.println();
+
+            System.out.println("1. Cola");
+            System.out.println("2. Lemonade");
+            System.out.println("3. Iced Tea");
+            System.out.println("4. Water");
+            System.out.println();
+
+            System.out.print("Enter your choice: ");
+
+            if (!myScanner.hasNextInt()) {
+                System.out.println("\nInvalid selection. Please enter 1, 2, 3, or 4 for drink flavor");
+                myScanner.nextLine();
+                continue;
+            }
+
+            int choice = myScanner.nextInt();
+
+            switch (choice) {
+                case 1: flavor = "Cola";
+                    running = false;
+                    break;
+
+                case 2: flavor = "Lemonade";
+                    running = false;
+                    break;
+
+                case 3: flavor = "Iced Tea";
+                    running = false;
+                    break;
+
+                case 4: flavor = "Water";
+                    running = false;
+                    break;
+
+                default:
+                    System.out.println("\nInvalid selection. Please enter 1, 2, 3, or 4 for drink flavor");
+            }
+        }
+
+        Drink drink = new Drink("Drink", size, flavor);
+        currentOrder.addProduct(drink);
 
     }
 
