@@ -13,7 +13,7 @@ public class Pizza extends Product {
     private List<Topping> toppings;
     private boolean isStuffedCrust;
 
-    public Pizza(String productName, int size, String crust, boolean isStuffedCrust) {
+    public Pizza(String productName, String crust, int size, boolean isStuffedCrust) {
         super(productName);
         this.size = size;
         this.crust = crust;
@@ -52,6 +52,26 @@ public class Pizza extends Product {
     @Override
     public BigDecimal getProductPrice() {
 
+        BigDecimal basePrice;
+
+        switch (size) {
+            case 8:
+                basePrice = new BigDecimal("8.50");
+                break;
+
+            case 12:
+                basePrice = new BigDecimal("12.00");
+                break;
+
+            case 16:
+                basePrice = new BigDecimal("16.50");
+                break;
+
+            default:
+                basePrice = BigDecimal.ZERO;
+        }
+
+        return basePrice;
     }
 
     @Override
