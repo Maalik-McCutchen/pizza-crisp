@@ -23,7 +23,25 @@ class MeatTest {
 
         BigDecimal expected = new BigDecimal("1.00");
         assertEquals(expected, actual);
-
     }
+
+    @Test
+    public void getToppingPrice_shouldReturnThreeDollarAndExtraCents() {
+
+        // Arrange
+
+        Meat sausage = new Meat("Sausage", true);
+
+        // Act
+
+        BigDecimal actual = sausage.getToppingPrice(12);
+
+        // Assert
+
+        BigDecimal expected = new BigDecimal("3.00");
+        assertEquals(expected, actual);
+    }
+
+
 
 }
