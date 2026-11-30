@@ -10,7 +10,7 @@ public class RegularTopping extends Topping {
 
     @Override
     public BigDecimal getToppingPrice(int pizzaSize) {
-        return null;
+        return BigDecimal.ZERO;
     }
 
     @Override
