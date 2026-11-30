@@ -1,10 +1,11 @@
 package com.pluralsight.products;
 
-import com.pluralsight.toppings.Topping;
+import com.pluralsight.toppings.*;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 public class Pizza extends Product {
 
@@ -80,6 +81,41 @@ public class Pizza extends Product {
 
     @Override
     public String toString() {
-        return getSize() + "-inch " + getProductName() + " - $" + getProductPrice();
+
+        String meats = toppings.stream()
+                .filter(topping -> topping instanceof Meat)
+                .map(topping -> topping.toString())
+                .collect(Collectors.joining(", "));
+
+        String cheese = toppings.stream()
+                .filter(topping -> topping instanceof Cheese)
+                .map(topping -> topping.toString())
+                .collect(Collectors.joining(", "));
+
+        String regularTopping = toppings.stream()
+                .filter(topping -> topping instanceof RegularTopping)
+                .map(topping -> topping.toString())
+                .collect(Collectors.joining(", "));
+
+        String sauce = toppings.stream()
+                .filter(topping -> topping instanceof Sauce)
+                .map(topping -> topping.toString())
+                .collect(Collectors.joining(", "));
+
+        String stuffedCrust;
+
+        if (isStuffedCrust) {
+            stuffedCrust = "Yes";
+        } else {
+            stuffedCrust = "No";
+        }
+
+        return getSize() + "-inch " + getProductName() + " - $" + getProductPrice() + "\n"
+                + "Crust: " + getCrust() + "\n"
+                + "Meats: " + meats + "\n"
+                + "Cheese: " + cheese + "\n"
+                + "Regular Toppings: " + regularTopping + "\n"
+                + "Sauce: " + sauce + "\n"
+                + "Stuffed Crust: " + stuffedCrust;
     }
 }
