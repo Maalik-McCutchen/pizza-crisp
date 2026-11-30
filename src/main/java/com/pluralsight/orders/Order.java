@@ -28,7 +28,7 @@ public class Order {
 
     }
 
-    public boolean isEmpty(){
+    public boolean isEmpty() {
 
         return products.isEmpty();
     }
