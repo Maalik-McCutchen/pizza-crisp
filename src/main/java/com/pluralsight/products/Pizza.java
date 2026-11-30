@@ -87,20 +87,36 @@ public class Pizza extends Product {
                 .map(topping -> topping.toString())
                 .collect(Collectors.joining(", "));
 
+        if (meats.isEmpty()) {
+            meats = "None";
+        }
+
         String cheese = toppings.stream()
                 .filter(topping -> topping instanceof Cheese)
                 .map(topping -> topping.toString())
                 .collect(Collectors.joining(", "));
+
+        if (cheese.isEmpty()) {
+            cheese = "None";
+        }
 
         String regularTopping = toppings.stream()
                 .filter(topping -> topping instanceof RegularTopping)
                 .map(topping -> topping.toString())
                 .collect(Collectors.joining(", "));
 
+        if (regularTopping.isEmpty()) {
+            regularTopping = "None";
+        }
+
         String sauce = toppings.stream()
                 .filter(topping -> topping instanceof Sauce)
                 .map(topping -> topping.toString())
                 .collect(Collectors.joining(", "));
+
+        if (sauce.isEmpty()) {
+            sauce = "None";
+        }
 
         String stuffedCrust;
 
