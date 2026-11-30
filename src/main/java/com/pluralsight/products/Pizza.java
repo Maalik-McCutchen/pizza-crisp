@@ -53,6 +53,7 @@ public class Pizza extends Product {
     public BigDecimal getProductPrice() {
 
         BigDecimal basePrice;
+        BigDecimal toppingTotal;
 
         switch (size) {
             case 8:
@@ -71,16 +72,14 @@ public class Pizza extends Product {
                 basePrice = BigDecimal.ZERO;
         }
 
-        return basePrice;
+        toppingTotal = toppings.stream().map(topping -> topping.getToppingPrice(size))
+                .reduce(BigDecimal.ZERO, (total, price) -> total.add(price));
+
+        return basePrice.add(toppingTotal);
     }
 
     @Override
     public String toString() {
-        return "Pizza{" +
-                "crust='" + crust + '\'' +
-                ", size=" + size +
-                ", toppings=" + toppings +
-                ", isStuffedCrust=" + isStuffedCrust +
-                '}';
+        return getSize() + "-inch " + getProductName() + " - $" + getProductPrice();
     }
 }
