@@ -21,11 +21,46 @@ public class Cheese extends Topping {
 
     @Override
     public BigDecimal getToppingPrice(int pizzaSize) {
-        return null;
+
+        BigDecimal basePrice;
+        BigDecimal extraPrice;
+
+        switch (pizzaSize) {
+
+            case 8:
+                basePrice = new BigDecimal("0.75");
+                extraPrice = new BigDecimal("0.30");
+                break;
+
+            case 12:
+                basePrice = new BigDecimal("1.50");
+                extraPrice = new BigDecimal("0.60");
+                break;
+
+            case 16:
+                basePrice = new BigDecimal("2.25");
+                extraPrice = new BigDecimal("0.90");
+                break;
+
+            default:
+                basePrice = BigDecimal.ZERO;
+                extraPrice = BigDecimal.ZERO;
+        }
+
+        if (isExtra()) {
+            basePrice = basePrice.add(extraPrice);
+        }
+        return basePrice;
     }
 
     @Override
     public String toString() {
-        return null;
+
+        if (isExtra()) {
+            return "Extra" + " " + getName();
+
+        } else {
+             return getName();
+        }
     }
 }
