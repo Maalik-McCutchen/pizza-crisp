@@ -496,12 +496,14 @@ public class UserInterface {
                     System.out.println("\nInvalid selection. Please enter 1, 2, 3, 4, 5, 6, 7, 8, 9 for regular toppings or 0 to exit regular toppings.");
             }
 
-            RegularTopping storeRegularToppings = new RegularTopping(regularToppings);
-            storePizza.addTopping(storeRegularToppings);
+            if (!regularToppings.isEmpty()) {
 
+                RegularTopping storeRegularToppings = new RegularTopping(regularToppings);
+                storePizza.addTopping(storeRegularToppings);
+            }
         }
 
-
+        System.out.println(storePizza);
     }
 
     public void addDrink() {
