@@ -7,6 +7,7 @@ import com.pluralsight.products.Pizza;
 import com.pluralsight.toppings.Cheese;
 import com.pluralsight.toppings.Meat;
 import com.pluralsight.toppings.RegularTopping;
+import com.pluralsight.toppings.Sauce;
 
 import java.util.Scanner;
 
@@ -149,22 +150,26 @@ public class UserInterface {
             int choice = myScanner.nextInt();
 
             switch (choice) {
-                case 1: crust = "Thin";
+                case 1:
+                    crust = "Thin";
                     running = false;
                     break;
 
 
-                case 2: crust = "Regular";
+                case 2:
+                    crust = "Regular";
                     running = false;
                     break;
 
 
-                case 3: crust = "Thick";
+                case 3:
+                    crust = "Thick";
                     running = false;
                     break;
 
 
-                case 4: crust = "Cauliflower";
+                case 4:
+                    crust = "Cauliflower";
                     running = false;
                     break;
 
@@ -199,15 +204,18 @@ public class UserInterface {
             int choice = myScanner.nextInt();
 
             switch (choice) {
-                case 1: size = 8;
+                case 1:
+                    size = 8;
                     running = false;
                     break;
 
-                case 2: size = 12;
+                case 2:
+                    size = 12;
                     running = false;
                     break;
 
-                case 3: size = 16;
+                case 3:
+                    size = 16;
                     running = false;
                     break;
 
@@ -248,22 +256,28 @@ public class UserInterface {
             int choice = myScanner.nextInt();
 
             switch (choice) {
-                case 1: meat = "Pepperoni";
+                case 1:
+                    meat = "Pepperoni";
                     break;
 
-                case 2: meat = "Sausage";
+                case 2:
+                    meat = "Sausage";
                     break;
 
-                case 3: meat = "Ham";
+                case 3:
+                    meat = "Ham";
                     break;
 
-                case 4: meat = "Bacon";
+                case 4:
+                    meat = "Bacon";
                     break;
 
-                case 5: meat = "Chicken";
+                case 5:
+                    meat = "Chicken";
                     break;
 
-                case 6: meat = "Meatball";
+                case 6:
+                    meat = "Meatball";
                     break;
 
                 case 0:
@@ -461,31 +475,40 @@ public class UserInterface {
             int choice = myScanner.nextInt();
 
             switch (choice) {
-                case 1: regularToppings = "Onions";
+                case 1:
+                    regularToppings = "Onions";
                     break;
 
-                case 2: regularToppings = "Mushrooms";
+                case 2:
+                    regularToppings = "Mushrooms";
                     break;
 
-                case 3: regularToppings = "Bell Peppers";
+                case 3:
+                    regularToppings = "Bell Peppers";
                     break;
 
-                case 4: regularToppings = "Olives";
+                case 4:
+                    regularToppings = "Olives";
                     break;
 
-                case 5: regularToppings = "Tomatoes";
+                case 5:
+                    regularToppings = "Tomatoes";
                     break;
 
-                case 6: regularToppings = "Spinach";
+                case 6:
+                    regularToppings = "Spinach";
                     break;
 
-                case 7: regularToppings = "Basil";
+                case 7:
+                    regularToppings = "Basil";
                     break;
 
-                case 8: regularToppings = "Pineapple";
+                case 8:
+                    regularToppings = "Pineapple";
                     break;
 
-                case 9: regularToppings = "Anchovies";
+                case 9:
+                    regularToppings = "Anchovies";
                     break;
 
                 case 0:
@@ -503,7 +526,74 @@ public class UserInterface {
             }
         }
 
-        System.out.println(storePizza);
+        running = true;
+
+        while (running) {
+
+            String sauce = "";
+
+            System.out.println();
+            System.out.println("===== SELECT SAUCES =====");
+            System.out.println();
+
+            System.out.println("1. Marinara");
+            System.out.println("2. Alfredo");
+            System.out.println("3. Pesto");
+            System.out.println("4. Bbq");
+            System.out.println("5. Buffalo");
+            System.out.println("6. Olive Oil");
+            System.out.println("0. Done selecting sauce");
+            System.out.println();
+
+            System.out.print("Enter your choice: ");
+
+            if (!myScanner.hasNextInt()) {
+                System.out.println("\nInvalid selection. Please enter 1, 2, 3, 4, 5, 6, for sauce or 0 to exit sauce.");
+                myScanner.nextLine();
+                continue;
+            }
+
+            int choice = myScanner.nextInt();
+
+            switch (choice) {
+                case 1:
+                    sauce = "Marinara";
+                    break;
+
+                case 2:
+                    sauce = "Alfredo";
+                    break;
+
+                case 3:
+                    sauce = "Pesto";
+                    break;
+
+                case 4:
+                    sauce = "Bbq";
+                    break;
+
+                case 5:
+                    sauce = "Buffalo";
+                    break;
+
+                case 6:
+                    sauce = "Olive Oil";
+                    break;
+
+                case 0:
+                    running = false;
+                    break;
+
+                default:
+                    System.out.println("\nInvalid selection. Please enter 1, 2, 3, 4, 5, 6, for sauce or 0 to exit sauce.");
+            }
+
+            if (!sauce.isEmpty()) {
+
+                Sauce storeSauce = new Sauce(sauce);
+                storePizza.addTopping(storeSauce);
+            }
+        }
     }
 
     public void addDrink() {
