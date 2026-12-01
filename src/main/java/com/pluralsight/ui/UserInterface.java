@@ -6,6 +6,7 @@ import com.pluralsight.products.GarlicKnots;
 import com.pluralsight.products.Pizza;
 import com.pluralsight.toppings.Cheese;
 import com.pluralsight.toppings.Meat;
+import com.pluralsight.toppings.RegularTopping;
 
 import java.util.Scanner;
 
@@ -215,7 +216,7 @@ public class UserInterface {
             }
         }
 
-        Pizza pizza = new Pizza("Pizza", crust, size, false);
+        Pizza storePizza = new Pizza("Pizza", crust, size, false);
 
         running = true;
 
@@ -316,8 +317,8 @@ public class UserInterface {
                     }
                 }
 
-                Meat meats = new Meat(meat, extra);
-                pizza.addTopping(meats);
+                Meat storeMeats = new Meat(meat, extra);
+                storePizza.addTopping(storeMeats);
             }
 
         }
@@ -423,7 +424,7 @@ public class UserInterface {
                 }
 
                 Cheese cheeses = new Cheese(cheese, extra);
-                pizza.addTopping(cheeses);
+                storePizza.addTopping(cheeses);
             }
         }
 
@@ -495,7 +496,12 @@ public class UserInterface {
                     System.out.println("\nInvalid selection. Please enter 1, 2, 3, 4, 5, 6, 7, 8, 9 for regular toppings or 0 to exit regular toppings.");
             }
 
+            RegularTopping storeRegularToppings = new RegularTopping(regularToppings);
+            storePizza.addTopping(storeRegularToppings);
+
         }
+
+
     }
 
     public void addDrink() {
