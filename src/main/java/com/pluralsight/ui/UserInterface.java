@@ -117,6 +117,53 @@ public class UserInterface {
 
     public void addPizza() {
 
+        boolean running = true;
+
+        String crust = "";
+
+        while (running) {
+            System.out.println();
+            System.out.println("===== SELECT CRUST =====");
+            System.out.println();
+
+            System.out.println("1. Thin");
+            System.out.println("2. Regular");
+            System.out.println("3. Thick");
+            System.out.println("4. Cauliflower");
+            System.out.println();
+
+            System.out.print("Enter your choice: ");
+
+            if (!myScanner.hasNextInt()) {
+                System.out.println("\nInvalid selection. Please enter 1, 2, 3, or 4 for crust.");
+                myScanner.nextLine();
+                continue;
+            }
+
+            int choice = myScanner.nextInt();
+
+            switch (choice) {
+                case 1: crust = "Thin";
+                    running = false;
+                    break;
+
+                case 2: crust = "Regular";
+                    running = false;
+                    break;
+
+                case 3: crust = "Thick";
+                    running = false;
+                    break;
+
+                case 4: crust = "Cauliflower";
+                    running = false;
+                    break;
+
+                default:
+                    System.out.println("\nInvalid selection. Please enter 1, 2, 3, or 4 for crust.");
+            }
+        }
+
     }
 
     public void addDrink() {
