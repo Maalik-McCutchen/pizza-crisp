@@ -3,6 +3,7 @@ package com.pluralsight.ui;
 import com.pluralsight.orders.Order;
 import com.pluralsight.products.Drink;
 import com.pluralsight.products.GarlicKnots;
+import com.pluralsight.products.Pizza;
 
 import java.util.Scanner;
 
@@ -203,6 +204,63 @@ public class UserInterface {
 
                 default:
                     System.out.println("\nInvalid selection. Please enter 1, 2, or 3 for pizza size.");
+            }
+        }
+
+        running = true;
+
+        String meat = "";
+
+        while (running) {
+
+            System.out.println();
+            System.out.println("===== SELECT MEAT TOPPINGS =====");
+            System.out.println();
+
+            System.out.println("1. Pepperoni");
+            System.out.println("2. Sausage");
+            System.out.println("3. Ham");
+            System.out.println("4. Bacon");
+            System.out.println("5. Chicken");
+            System.out.println("6. Meatball");
+            System.out.println("0. Done selecting meats");
+            System.out.println();
+
+            System.out.print("Enter your choice: ");
+
+            if (!myScanner.hasNextInt()) {
+                System.out.println("\nInvalid selection. Please enter 1, 2, 3, 4, 5, 6, for meat toppings or 0 to exit meats.");
+                myScanner.nextLine();
+                continue;
+            }
+
+            int choice = myScanner.nextInt();
+
+            switch (choice) {
+                case 1: meat = "Pepperoni";
+                    break;
+
+                case 2: meat = "Sausage";
+                    break;
+
+                case 3: meat = "Ham";
+                    break;
+
+                case 4: meat = "Bacon";
+                    break;
+
+                case 5: meat = "Chicken";
+                    break;
+
+                case 6: meat = "Meatball";
+                    break;
+
+                case 0:
+                    running = false;
+                    break;
+
+                default:
+                    System.out.println("\nInvalid selection. Please enter 1, 2, 3, 4, 5, 6, for meat toppings or 0 to exit meats.");
             }
         }
 
