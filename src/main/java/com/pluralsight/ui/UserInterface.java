@@ -630,6 +630,7 @@ public class UserInterface {
                     System.out.println("\nInvalid selection. Please enter 1 for yes or 2 for no stuffed crust.");
             }
         }
+        currentOrder.addProduct(storePizza);
     }
 
     public void addDrink() {
