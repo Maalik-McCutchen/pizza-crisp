@@ -4,6 +4,7 @@ import com.pluralsight.orders.Order;
 import com.pluralsight.products.Drink;
 import com.pluralsight.products.GarlicKnots;
 import com.pluralsight.products.Pizza;
+import com.pluralsight.toppings.Meat;
 
 import java.util.Scanner;
 
@@ -52,6 +53,8 @@ public class UserInterface {
                     System.out.println("\nInvalid selection. Please enter 1 or 0.");
             }
         }
+
+        myScanner.close();
 
     }
 
@@ -207,11 +210,13 @@ public class UserInterface {
             }
         }
 
+        Pizza pizza = new Pizza("Pizza", crust, size, false);
+
         running = true;
 
-        String meat = "";
-
         while (running) {
+
+            String meat = "";
 
             System.out.println();
             System.out.println("===== SELECT MEAT TOPPINGS =====");
@@ -262,6 +267,54 @@ public class UserInterface {
                 default:
                     System.out.println("\nInvalid selection. Please enter 1, 2, 3, 4, 5, 6, for meat toppings or 0 to exit meats.");
             }
+
+            if (!meat.isEmpty()) {
+
+                boolean extra = false;
+
+                boolean userSelectExtra = true;
+
+                while (userSelectExtra) {
+
+                    System.out.println();
+                    System.out.println("Would you like extra " + meat + "?");
+                    System.out.println();
+
+                    System.out.println("1. Yes");
+                    System.out.println("2. No");
+                    System.out.println();
+
+                    System.out.print("Enter your choice: ");
+
+                    if (!myScanner.hasNextInt()) {
+                        System.out.println("\nInvalid selection. Please enter 1 for yes or 2 for no extra meat");
+                        myScanner.nextLine();
+                        continue;
+                    }
+
+                    int extraChoice = myScanner.nextInt();
+
+                    switch (extraChoice) {
+
+                        case 1:
+                            extra = true;
+                            userSelectExtra = false;
+                            break;
+
+                        case 2:
+                            userSelectExtra = false;
+                            extra = false;
+                            break;
+
+                        default:
+                            System.out.println("\nInvalid selection. Please enter 1 for yes or 2 for no extra meat");
+                    }
+                }
+
+                Meat meats = new Meat(meat, extra);
+                pizza.addTopping(meats);
+            }
+
         }
 
     }
