@@ -594,6 +594,42 @@ public class UserInterface {
                 storePizza.addTopping(storeSauce);
             }
         }
+
+        running = true;
+
+        while (running) {
+
+            System.out.println();
+            System.out.println("Would you like stuffed crust?");
+            System.out.println();
+
+            System.out.println("1. Yes");
+            System.out.println("2. No");
+            System.out.println();
+
+            System.out.print("Enter your choice: ");
+
+            if (!myScanner.hasNextInt()) {
+                System.out.println("\nInvalid selection. Please enter 1 for yes or 2 for no stuffed crust.");
+                myScanner.nextLine();
+                continue;
+            }
+
+            int choice = myScanner.nextInt();
+
+            switch (choice) {
+                case 1: storePizza.setStuffedCrust(true);
+                    running = false;
+                    break;
+
+                case 2: storePizza.setStuffedCrust(false);
+                    running = false;
+                    break;
+
+                default:
+                    System.out.println("\nInvalid selection. Please enter 1 for yes or 2 for no stuffed crust.");
+            }
+        }
     }
 
     public void addDrink() {
