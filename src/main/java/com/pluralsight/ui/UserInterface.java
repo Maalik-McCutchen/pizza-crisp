@@ -152,17 +152,21 @@ public class UserInterface {
                     running = false;
                     break;
 
+
                 case 2: crust = "Regular";
                     running = false;
                     break;
+
 
                 case 3: crust = "Thick";
                     running = false;
                     break;
 
+
                 case 4: crust = "Cauliflower";
                     running = false;
                     break;
+
 
                 default:
                     System.out.println("\nInvalid selection. Please enter 1, 2, 3, or 4 for crust.");
@@ -421,6 +425,76 @@ public class UserInterface {
                 Cheese cheeses = new Cheese(cheese, extra);
                 pizza.addTopping(cheeses);
             }
+        }
+
+        running = true;
+
+        while (running) {
+
+            String regularToppings = "";
+
+            System.out.println();
+            System.out.println("===== SELECT REGULAR TOPPINGS =====");
+            System.out.println();
+
+            System.out.println("1. Onions");
+            System.out.println("2. Mushrooms");
+            System.out.println("3. Bell Peppers");
+            System.out.println("4. Olives");
+            System.out.println("5. Tomatoes");
+            System.out.println("6. Spinach");
+            System.out.println("7. Basil");
+            System.out.println("8. Pineapple");
+            System.out.println("9. Anchovies");
+            System.out.println("0. Done selecting regular toppings");
+            System.out.println();
+
+            System.out.print("Enter your choice: ");
+
+            if (!myScanner.hasNextInt()) {
+                System.out.println("\nInvalid selection. Please enter 1, 2, 3, 4, 5, 6, 7, 8, 9 for regular toppings or 0 to exit regular toppings.");
+                myScanner.nextLine();
+                continue;
+            }
+
+            int choice = myScanner.nextInt();
+
+            switch (choice) {
+                case 1: regularToppings = "Onions";
+                    break;
+
+                case 2: regularToppings = "Mushrooms";
+                    break;
+
+                case 3: regularToppings = "Bell Peppers";
+                    break;
+
+                case 4: regularToppings = "Olives";
+                    break;
+
+                case 5: regularToppings = "Tomatoes";
+                    break;
+
+                case 6: regularToppings = "Spinach";
+                    break;
+
+                case 7: regularToppings = "Basil";
+                    break;
+
+                case 8: regularToppings = "Pineapple";
+                    break;
+
+                case 9: regularToppings = "Anchovies";
+                    break;
+
+                case 0:
+                    running = false;
+                    break;
+
+                default:
+                    System.out.println("\nInvalid selection. Please enter 1, 2, 3, 4, 5, 6, 7, 8, 9 for regular toppings or 0 to exit regular toppings.");
+            }
+
         }
     }
 
