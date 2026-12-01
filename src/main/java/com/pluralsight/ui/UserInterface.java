@@ -164,6 +164,48 @@ public class UserInterface {
             }
         }
 
+        running = true;
+
+        int size = 0;
+
+        while (running) {
+            System.out.println();
+            System.out.println("===== SELECT PIZZA SIZE =====");
+            System.out.println();
+
+            System.out.println("1. (8-inch) - $8.50");
+            System.out.println("2. (12-inch) - $12.00");
+            System.out.println("3. (16-inch) - $16.50");
+            System.out.println();
+
+            System.out.print("Enter your choice: ");
+
+            if (!myScanner.hasNextInt()) {
+                System.out.println("\nInvalid selection. Please enter 1, 2, or 3 for pizza size.");
+                myScanner.nextLine();
+                continue;
+            }
+
+            int choice = myScanner.nextInt();
+
+            switch (choice) {
+                case 1: size = 8;
+                    running = false;
+                    break;
+
+                case 2: size = 12;
+                    running = false;
+                    break;
+
+                case 3: size = 16;
+                    running = false;
+                    break;
+
+                default:
+                    System.out.println("\nInvalid selection. Please enter 1, 2, or 3 for pizza size.");
+            }
+        }
+
     }
 
     public void addDrink() {
