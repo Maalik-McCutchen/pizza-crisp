@@ -4,6 +4,7 @@ import com.pluralsight.orders.Order;
 import com.pluralsight.products.Drink;
 import com.pluralsight.products.GarlicKnots;
 import com.pluralsight.products.Pizza;
+import com.pluralsight.toppings.Cheese;
 import com.pluralsight.toppings.Meat;
 
 import java.util.Scanner;
@@ -317,6 +318,110 @@ public class UserInterface {
 
         }
 
+        running = true;
+
+        while (running) {
+
+            String cheese = "";
+
+            System.out.println();
+            System.out.println("===== SELECT CHEESE TOPPINGS =====");
+            System.out.println();
+
+            System.out.println("1. Mozzarella");
+            System.out.println("2. Parmesan");
+            System.out.println("3. Ricotta");
+            System.out.println("4. Goat Cheese");
+            System.out.println("5. Feta");
+            System.out.println("0. Done selecting cheeses");
+            System.out.println();
+
+            System.out.print("Enter your choice: ");
+
+            if (!myScanner.hasNextInt()) {
+                System.out.println("\nInvalid selection. Please enter 1, 2, 3, 4, 5, for cheese toppings or 0 to exit cheeses.");
+                myScanner.nextLine();
+                continue;
+            }
+
+            int choice = myScanner.nextInt();
+
+            switch (choice) {
+                case 1:
+                    cheese = "Mozzarella";
+                    break;
+
+                case 2:
+                    cheese = "Parmesan";
+                    break;
+
+                case 3:
+                    cheese = "Ricotta";
+                    break;
+
+                case 4:
+                    cheese = "Goat Cheese";
+                    break;
+
+                case 5:
+                    cheese = "Feta";
+                    break;
+
+                case 0:
+                    running = false;
+                    break;
+
+                default:
+                    System.out.println("\nInvalid selection. Please enter 1, 2, 3, 4, 5, for cheese toppings or 0 to exit cheeses.");
+            }
+
+            if (!cheese.isEmpty()) {
+
+                boolean extra = false;
+
+                boolean userSelectExtra = true;
+
+                while (userSelectExtra) {
+
+                    System.out.println();
+                    System.out.println("Would you like extra " + cheese + "?");
+                    System.out.println();
+
+                    System.out.println("1. Yes");
+                    System.out.println("2. No");
+                    System.out.println();
+
+                    System.out.print("Enter your choice: ");
+
+                    if (!myScanner.hasNextInt()) {
+                        System.out.println("\nInvalid selection. Please enter 1 for yes or 2 for no extra cheese");
+                        myScanner.nextLine();
+                        continue;
+                    }
+
+                    int extraChoice = myScanner.nextInt();
+
+                    switch (extraChoice) {
+
+                        case 1:
+                            extra = true;
+                            userSelectExtra = false;
+                            break;
+
+                        case 2:
+                            userSelectExtra = false;
+                            extra = false;
+                            break;
+
+                        default:
+                            System.out.println("\nInvalid selection. Please enter 1 for yes or 2 for no extra cheese");
+                    }
+                }
+
+                Cheese cheeses = new Cheese(cheese, extra);
+                pizza.addTopping(cheeses);
+            }
+        }
     }
 
     public void addDrink() {
