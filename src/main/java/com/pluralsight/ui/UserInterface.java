@@ -108,6 +108,10 @@ public class UserInterface {
                     break;
 
                 case 4: checkOut();
+
+                if (currentOrder == null) {
+                    running = false;
+                }
                     break;
 
                 case 0: cancelOrder();
