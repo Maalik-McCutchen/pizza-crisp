@@ -4,6 +4,7 @@ import com.pluralsight.orders.Order;
 import com.pluralsight.products.Drink;
 import com.pluralsight.products.GarlicKnots;
 import com.pluralsight.products.Pizza;
+import com.pluralsight.receipts.ReceiptFileManager;
 import com.pluralsight.toppings.Cheese;
 import com.pluralsight.toppings.Meat;
 import com.pluralsight.toppings.RegularTopping;
@@ -15,6 +16,7 @@ public class UserInterface {
 
     private Scanner myScanner;
     private Order currentOrder;
+    private ReceiptFileManager receiptFileManager;
 
     public UserInterface() {
         myScanner = new Scanner(System.in);
@@ -778,7 +780,9 @@ public class UserInterface {
 
             switch (choice) {
 
-                case 1: running = false;
+                case 1: receiptFileManager = new ReceiptFileManager();
+                    receiptFileManager.saveReceipt(currentOrder);
+                    running = false;
                     System.out.println("Your order has been successfully placed!");
                     System.out.println("Thank you for choosing PIZZA-LICIOUS!");
                     break;
