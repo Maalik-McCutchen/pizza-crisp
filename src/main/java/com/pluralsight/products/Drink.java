@@ -2,11 +2,18 @@ package com.pluralsight.products;
 
 import java.math.BigDecimal;
 
+/*
+Child class of Product that represents a drink.
+Stores the drink size and flavor.
+Calculates the price based on the drink size.
+*/
+
 public class Drink extends Product {
 
     private String size;
     private String flavor;
 
+    // The constructor creates a drink with the selected size and flavor.
     public Drink(String productName, String size, String flavor) {
         super(productName);
         this.size = size;
@@ -29,6 +36,7 @@ public class Drink extends Product {
         this.flavor = flavor;
     }
 
+    // Returns the price based on the selected drink size.
     @Override
     public BigDecimal getProductPrice() {
 
@@ -47,6 +55,7 @@ public class Drink extends Product {
         }
     }
 
+    // Returns the drink size, flavor, and price for the order and receipt.
     @Override
     public String toString() {
         return size + " " + flavor + " - $" + getProductPrice() ;
