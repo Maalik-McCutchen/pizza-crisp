@@ -741,6 +741,53 @@ public class UserInterface {
 
     public void checkOut() {
 
+        if (currentOrder.isEmpty()) {
+            System.out.println();
+            System.out.println("Your order is empty. Please add an item before checking out.");
+            return;
+        }
+
+        System.out.println();
+        System.out.println("===== CHECKOUT =====");
+        System.out.println();
+
+        System.out.println(currentOrder + "\n\nOrder Total: $" + currentOrder.getTotal());
+        System.out.println();
+
+        boolean running = true;
+
+        while (running) {
+
+            System.out.println("1. Confirm Checkout");
+            System.out.println("0. Cancel Checkout");
+            System.out.println();
+
+            System.out.print("Enter your choice: ");
+
+            if (!myScanner.hasNextInt()) {
+                System.out.println("\nInvalid selection. Please enter 1 or 0.");
+                myScanner.nextLine();
+                continue;
+            }
+
+            int choice = myScanner.nextInt();
+
+            switch (choice) {
+
+                case 1: running = false;
+                    System.out.println("Your order has been successfully placed!");
+                    System.out.println("Thank you for choosing PIZZA-LICIOUS!");
+                    break;
+
+                case 0: cancelOrder();
+                    return;
+
+                default:
+                    System.out.println("\nInvalid selection. Please enter 1 or 0.");
+            }
+
+        }
+
     }
 
     public void cancelOrder() {
