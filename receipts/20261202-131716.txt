@@ -1,0 +1,11 @@
+12-inch Pizza - $16.50
+Crust: Thick
+Meats: Extra Pepperoni
+Cheese: Mozzarella
+Regular Toppings: Onions
+Sauce: Marinara
+Stuffed Crust: Yes
+Large Cola - $3.00
+Garlic Knots - $1.50
+
+Order Total: $21.00
