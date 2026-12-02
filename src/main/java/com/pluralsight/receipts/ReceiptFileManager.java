@@ -2,6 +2,7 @@ package com.pluralsight.receipts;
 
 import com.pluralsight.orders.Order;
 
+import java.io.File;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
@@ -13,6 +14,7 @@ public class ReceiptFileManager {
         DateTimeFormatter formatter;
         String formattedDateTime;
         String fileName;
+        File receipts;
 
         currentDateTime = LocalDateTime.now();
         formatter = DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss");
@@ -20,7 +22,7 @@ public class ReceiptFileManager {
 
         fileName =  formattedDateTime + ".txt";
 
-        System.out.println(fileName);
+        receipts = new File("receipts");
 
 
 
