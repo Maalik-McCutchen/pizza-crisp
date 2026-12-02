@@ -21,12 +21,34 @@ public class ReceiptFileManager {
         formattedDateTime = currentDateTime.format(formatter);
 
         fileName =  formattedDateTime + ".txt";
-
         receipts = new File("receipts");
 
 
 
+        if (!receipts.exists()) {
 
+            try {
+
+                boolean newFolder = receipts.mkdir();
+
+                if (!newFolder) {
+                    System.out.println("Folder could not be created.");
+                    return;
+                }
+
+            } catch (Exception e) {
+                System.err.println("An error occurred while creating the receipts folder.");
+                return;
+            }
+        }
+
+        if (!receipts.isDirectory()) {
+
+            System.out.println("The receipts path is not a valid directory.");
+            return;
+        }
+
+        File receiptsFile = new File(receipts, fileName);
 
     }
 }
