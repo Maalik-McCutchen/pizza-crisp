@@ -783,8 +783,10 @@ public class UserInterface {
                 case 1: receiptFileManager = new ReceiptFileManager();
                     receiptFileManager.saveReceipt(currentOrder);
                     running = false;
+                    System.out.println();
                     System.out.println("Your order has been successfully placed!");
                     System.out.println("Thank you for choosing PIZZA-LICIOUS!");
+                    currentOrder = null;
                     break;
 
                 case 0: cancelOrder();
