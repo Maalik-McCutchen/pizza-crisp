@@ -3,6 +3,8 @@ package com.pluralsight.receipts;
 import com.pluralsight.orders.Order;
 
 import java.io.File;
+import java.io.FileWriter;
+import java.io.IOException;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
@@ -50,5 +52,18 @@ public class ReceiptFileManager {
 
         File receiptsFile = new File(receipts, fileName);
 
+        try {
+
+            FileWriter writer = new FileWriter(receiptsFile);
+
+            writer.write(order.toString());
+            writer.write("\n\nOrder Total: $" + order.getTotal());
+
+            writer.close();
+
+        } catch (Exception e) {
+            System.out.println("An error occurred when creating a new file");
+
+        }
     }
 }
