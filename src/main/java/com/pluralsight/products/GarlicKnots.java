@@ -5,7 +5,7 @@ import java.math.BigDecimal;
 /*
 Child class of Product that represents garlic knots.
 Each order of garlic knots costs $1.50.
- */
+*/
 
 public class GarlicKnots extends Product {
 
