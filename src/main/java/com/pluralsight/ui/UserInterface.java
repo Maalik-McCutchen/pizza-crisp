@@ -13,7 +13,7 @@ import com.pluralsight.toppings.Sauce;
 import java.util.Scanner;
 
 /*
-Handles the menus and customer input for pizza licious.
+Handles the menus and customer input for Pizza Crisp.
 Uses a Scanner to read the customers choices.
 Stores the customers current order using the Order class.
 Uses ReceiptFileManager to save receipts after checkout.
@@ -57,12 +57,13 @@ public class UserInterface {
             // Uses .nextLine to clear the invalid input.
             // Uses continue to restart the loop and ask the customer again.
             if (!myScanner.hasNextInt()) {
-                System.out.println("\nInvalid selection. Please enter 1, or 0.");
+                System.out.println(ConsoleColors.RED + "\nInvalid selection. Please enter 1 or 0." + ConsoleColors.RESET);
                 myScanner.nextLine();
                 continue;
             }
 
             int choice = myScanner.nextInt();
+            myScanner.nextLine();
 
             // Uses the customers choice to decide what happens next.
             switch (choice) {
@@ -74,11 +75,11 @@ public class UserInterface {
 
                 // Stops the home screen loop and exits the program.
                 case 0: running = false;
-                    System.out.println("\nThank you for visiting PIZZA-LICIOUS!");
+                    System.out.println(ConsoleColors.ORANGE + "\nThank you for visiting PIZZA CRISP!" + ConsoleColors.RESET);
                     break;
 
                 default:
-                    System.out.println("\nInvalid selection. Please enter 1 or 0.");
+                    System.out.println(ConsoleColors.RED + "\nInvalid selection. Please enter 1 or 0." + ConsoleColors.RESET);
             }
         }
 
@@ -125,12 +126,13 @@ public class UserInterface {
 
             // Checks for invalid input before reading the customers choice.
             if (!myScanner.hasNextInt()) {
-                System.out.println("\nInvalid selection. Please enter 1, 2, 3, 4, or 0.");
+                System.out.println(ConsoleColors.RED + "\nInvalid selection. Please enter 1, 2, 3, 4, or 0." + ConsoleColors.RESET);
                 myScanner.nextLine();
                 continue;
             }
 
             int choice = myScanner.nextInt();
+            myScanner.nextLine();
 
             // Calls the correct method based on the customers choice.
             switch (choice) {
@@ -157,7 +159,7 @@ public class UserInterface {
                     break;
 
                 default:
-                    System.out.println("\nInvalid selection. Please enter 1, 2, 3, 4, or 0.");
+                    System.out.println(ConsoleColors.RED + "\nInvalid selection. Please enter 1, 2, 3, 4, or 0." + ConsoleColors.RESET);
             }
         }
     }
@@ -191,12 +193,13 @@ public class UserInterface {
 
             // Checks for invalid input before reading the customers choice.
             if (!myScanner.hasNextInt()) {
-                System.out.println("\nInvalid selection. Please enter 1, 2, 3, or 4 for crust.");
+                System.out.println(ConsoleColors.RED + "\nInvalid selection. Please enter 1, 2, 3, or 4 for crust." + ConsoleColors.RESET);
                 myScanner.nextLine();
                 continue;
             }
 
             int choice = myScanner.nextInt();
+            myScanner.nextLine();
 
             // Stores the selected crust and ends the loop.
             switch (choice) {
@@ -221,7 +224,7 @@ public class UserInterface {
                     break;
 
                 default:
-                    System.out.println("\nInvalid selection. Please enter 1, 2, 3, or 4 for crust.");
+                    System.out.println(ConsoleColors.RED + "\nInvalid selection. Please enter 1, 2, 3, or 4 for crust." + ConsoleColors.RESET);
             }
         }
 
@@ -251,12 +254,13 @@ public class UserInterface {
 
             // Checks for invalid input before reading the customers choice.
             if (!myScanner.hasNextInt()) {
-                System.out.println("\nInvalid selection. Please enter 1, 2, or 3 for pizza size.");
+                System.out.println(ConsoleColors.RED + "\nInvalid selection. Please enter 1, 2, or 3 for pizza size." + ConsoleColors.RESET);
                 myScanner.nextLine();
                 continue;
             }
 
             int choice = myScanner.nextInt();
+            myScanner.nextLine();
 
             // Stores the selected pizza size and ends the loop.
             switch (choice) {
@@ -276,7 +280,7 @@ public class UserInterface {
                     break;
 
                 default:
-                    System.out.println("\nInvalid selection. Please enter 1, 2, or 3 for pizza size.");
+                    System.out.println(ConsoleColors.RED + "\nInvalid selection. Please enter 1, 2, or 3 for pizza size." + ConsoleColors.RESET);
             }
         }
 
@@ -316,12 +320,13 @@ public class UserInterface {
 
             // Checks for invalid input before reading the customers choice.
             if (!myScanner.hasNextInt()) {
-                System.out.println("\nInvalid selection. Please enter 1, 2, 3, 4, 5, 6, for meat toppings or 0 to exit meats.");
+                System.out.println(ConsoleColors.RED + "\nInvalid selection. Please enter 1, 2, 3, 4, 5, 6, for meat toppings or 0 to exit meats." + ConsoleColors.RESET);
                 myScanner.nextLine();
                 continue;
             }
 
             int choice = myScanner.nextInt();
+            myScanner.nextLine();
 
             // Stores the selected meat toppings and ends the loop.
             switch (choice) {
@@ -354,7 +359,7 @@ public class UserInterface {
                     break;
 
                 default:
-                    System.out.println("\nInvalid selection. Please enter 1, 2, 3, 4, 5, 6, for meat toppings or 0 to exit meats.");
+                    System.out.println(ConsoleColors.RED + "\nInvalid selection. Please enter 1, 2, 3, 4, 5, 6, for meat toppings or 0 to exit meats." + ConsoleColors.RESET);
             }
 
             // Only asks about extra meat if a valid meat topping was selected.
@@ -384,12 +389,13 @@ public class UserInterface {
 
                     // Checks for invalid input before reading the customers choice.
                     if (!myScanner.hasNextInt()) {
-                        System.out.println("\nInvalid selection. Please enter 1 for yes or 2 for no extra meat");
+                        System.out.println(ConsoleColors.RED + "\nInvalid selection. Please enter 1 for yes or 2 for no extra meat" + ConsoleColors.RESET);
                         myScanner.nextLine();
                         continue;
                     }
 
                     int extraChoice = myScanner.nextInt();
+                    myScanner.nextLine();
 
                     // Stores the extra meat choice using a boolean.
                     switch (extraChoice) {
@@ -405,7 +411,7 @@ public class UserInterface {
                             break;
 
                         default:
-                            System.out.println("\nInvalid selection. Please enter 1 for yes or 2 for no extra meat");
+                            System.out.println(ConsoleColors.RED + "\nInvalid selection. Please enter 1 for yes or 2 for no extra meat" + ConsoleColors.RESET);
                     }
                 }
 
@@ -446,12 +452,13 @@ public class UserInterface {
 
             // Checks for invalid input before reading the customers choice.
             if (!myScanner.hasNextInt()) {
-                System.out.println("\nInvalid selection. Please enter 1, 2, 3, 4, 5, for cheese toppings or 0 to exit cheeses.");
+                System.out.println(ConsoleColors.RED + "\nInvalid selection. Please enter 1, 2, 3, 4, 5, for cheese toppings or 0 to exit cheeses." + ConsoleColors.RESET);
                 myScanner.nextLine();
                 continue;
             }
 
             int choice = myScanner.nextInt();
+            myScanner.nextLine();
 
             // Stores the selected cheese toppings and ends the loop.
             switch (choice) {
@@ -480,7 +487,7 @@ public class UserInterface {
                     break;
 
                 default:
-                    System.out.println("\nInvalid selection. Please enter 1, 2, 3, 4, 5, for cheese toppings or 0 to exit cheeses.");
+                    System.out.println(ConsoleColors.RED + "\nInvalid selection. Please enter 1, 2, 3, 4, 5, for cheese toppings or 0 to exit cheeses." + ConsoleColors.RESET);
             }
 
             // Only asks about extra cheese if a valid cheese topping was selected.
@@ -510,12 +517,13 @@ public class UserInterface {
 
                     // Checks for invalid input before reading the customers choice.
                     if (!myScanner.hasNextInt()) {
-                        System.out.println("\nInvalid selection. Please enter 1 for yes or 2 for no extra cheese");
+                        System.out.println(ConsoleColors.RED + "\nInvalid selection. Please enter 1 for yes or 2 for no extra cheese" + ConsoleColors.RESET);
                         myScanner.nextLine();
                         continue;
                     }
 
                     int extraChoice = myScanner.nextInt();
+                    myScanner.nextLine();
 
                     // Stores the extra cheese choice using a boolean.
                     switch (extraChoice) {
@@ -531,7 +539,7 @@ public class UserInterface {
                             break;
 
                         default:
-                            System.out.println("\nInvalid selection. Please enter 1 for yes or 2 for no extra cheese");
+                            System.out.println(ConsoleColors.RED + "\nInvalid selection. Please enter 1 for yes or 2 for no extra cheese" + ConsoleColors.RESET);
                     }
                 }
 
@@ -575,12 +583,13 @@ public class UserInterface {
 
             // Checks for invalid input before reading the customers choice.
             if (!myScanner.hasNextInt()) {
-                System.out.println("\nInvalid selection. Please enter 1, 2, 3, 4, 5, 6, 7, 8, 9 for regular toppings or 0 to exit regular toppings.");
+                System.out.println(ConsoleColors.RED + "\nInvalid selection. Please enter 1, 2, 3, 4, 5, 6, 7, 8, 9 for regular toppings or 0 to exit regular toppings." + ConsoleColors.RESET);
                 myScanner.nextLine();
                 continue;
             }
 
             int choice = myScanner.nextInt();
+            myScanner.nextLine();
 
             // Stores the selected regular toppings and ends the loop.
             switch (choice) {
@@ -625,7 +634,7 @@ public class UserInterface {
                     break;
 
                 default:
-                    System.out.println("\nInvalid selection. Please enter 1, 2, 3, 4, 5, 6, 7, 8, 9 for regular toppings or 0 to exit regular toppings.");
+                    System.out.println(ConsoleColors.RED + "\nInvalid selection. Please enter 1, 2, 3, 4, 5, 6, 7, 8, 9 for regular toppings or 0 to exit regular toppings." + ConsoleColors.RESET);
             }
 
             // Only creates and adds a regular topping if a valid topping was selected.
@@ -667,13 +676,14 @@ public class UserInterface {
 
             // Checks for invalid input before reading the customers choice.
             if (!myScanner.hasNextInt()) {
-                System.out.println("\nInvalid selection. Please enter 1, 2, 3, 4, 5, 6, for sauce or 0 to exit sauce.");
+                System.out.println(ConsoleColors.RED + "\nInvalid selection. Please enter 1, 2, 3, 4, 5, 6, for sauce or 0 to exit sauce." + ConsoleColors.RESET);
                 myScanner.nextLine();
                 continue;
             }
 
             // Stores the selected sauce toppings and ends the loop.
             int choice = myScanner.nextInt();
+            myScanner.nextLine();
 
             switch (choice) {
                 case 1:
@@ -705,7 +715,7 @@ public class UserInterface {
                     break;
 
                 default:
-                    System.out.println("\nInvalid selection. Please enter 1, 2, 3, 4, 5, 6, for sauce or 0 to exit sauce.");
+                    System.out.println(ConsoleColors.RED + "\nInvalid selection. Please enter 1, 2, 3, 4, 5, 6, for sauce or 0 to exit sauce." + ConsoleColors.RESET);
             }
 
             // Only creates and adds a sauce if a valid sauce was selected.
@@ -742,12 +752,13 @@ public class UserInterface {
 
             // Checks for invalid input before reading the customers choice.
             if (!myScanner.hasNextInt()) {
-                System.out.println("\nInvalid selection. Please enter 1 for yes or 2 for no stuffed crust.");
+                System.out.println(ConsoleColors.RED + "\nInvalid selection. Please enter 1 for yes or 2 for no stuffed crust." + ConsoleColors.RESET);
                 myScanner.nextLine();
                 continue;
             }
 
             int choice = myScanner.nextInt();
+            myScanner.nextLine();
 
             // Updates the pizzas stuffed crust choice using the setter.
             switch (choice) {
@@ -760,7 +771,7 @@ public class UserInterface {
                     break;
 
                 default:
-                    System.out.println("\nInvalid selection. Please enter 1 for yes or 2 for no stuffed crust.");
+                    System.out.println(ConsoleColors.RED + "\nInvalid selection. Please enter 1 for yes or 2 for no stuffed crust." + ConsoleColors.RESET);
             }
         }
         // Adds the completed pizza to the customers current order.
@@ -795,12 +806,13 @@ public class UserInterface {
 
             // Checks for invalid input before reading the customers choice.
             if (!myScanner.hasNextInt()) {
-                System.out.println("\nInvalid selection. Please enter 1, 2, or 3 for drink size");
+                System.out.println(ConsoleColors.RED + "\nInvalid selection. Please enter 1, 2, or 3 for drink size" + ConsoleColors.RESET);
                 myScanner.nextLine();
                 continue;
             }
 
             int choice = myScanner.nextInt();
+            myScanner.nextLine();
 
             // Stores the selected drink size and ends the loop.
             switch (choice) {
@@ -817,7 +829,7 @@ public class UserInterface {
                     break;
 
                 default:
-                    System.out.println("\nInvalid selection. Please enter 1, 2, or 3 for drink size");
+                    System.out.println(ConsoleColors.RED + "\nInvalid selection. Please enter 1, 2, or 3 for drink size" + ConsoleColors.RESET);
             }
         }
 
@@ -848,12 +860,13 @@ public class UserInterface {
 
             // Checks for invalid input before reading the customers choice.
             if (!myScanner.hasNextInt()) {
-                System.out.println("\nInvalid selection. Please enter 1, 2, 3, or 4 for drink flavor");
+                System.out.println(ConsoleColors.RED + "\nInvalid selection. Please enter 1, 2, 3, or 4 for drink flavor" + ConsoleColors.RESET);
                 myScanner.nextLine();
                 continue;
             }
 
             int choice = myScanner.nextInt();
+            myScanner.nextLine();
 
             // Stores the selected drink flavor and ends the loop.
             switch (choice) {
@@ -874,7 +887,7 @@ public class UserInterface {
                     break;
 
                 default:
-                    System.out.println("\nInvalid selection. Please enter 1, 2, 3, or 4 for drink flavor");
+                    System.out.println(ConsoleColors.RED + "\nInvalid selection. Please enter 1, 2, 3, or 4 for drink flavor" + ConsoleColors.RESET);
             }
         }
 
@@ -898,7 +911,7 @@ public class UserInterface {
         // Prevents the customer from checking out with an empty order.
         if (currentOrder.isEmpty()) {
             System.out.println();
-            System.out.println("Your order is empty. Please add an item before checking out.");
+            System.out.println(ConsoleColors.RED + "Your order is empty. Please add an item before checking out." + ConsoleColors.RESET);
             return;
         }
 
@@ -931,12 +944,13 @@ public class UserInterface {
 
             // Checks for invalid input before reading the customers choice.
             if (!myScanner.hasNextInt()) {
-                System.out.println("\nInvalid selection. Please enter 1 or 0.");
+                System.out.println(ConsoleColors.RED + "\nInvalid selection. Please enter 1 or 0." + ConsoleColors.RESET);
                 myScanner.nextLine();
                 continue;
             }
 
             int choice = myScanner.nextInt();
+            myScanner.nextLine();
 
             // Uses the customers choice to decide what happens next.
             switch (choice) {
@@ -946,8 +960,8 @@ public class UserInterface {
                     receiptFileManager.saveReceipt(currentOrder);
                     running = false;
                     System.out.println();
-                    System.out.println("Your order has been successfully placed!");
-                    System.out.println("Thank you for choosing PIZZA-LICIOUS!");
+                    System.out.println(ConsoleColors.GREEN + "Your order has been successfully placed!" + ConsoleColors.RESET);
+                    System.out.println(ConsoleColors.GREEN + "Thank you for choosing PIZZA CRISP!" + ConsoleColors.RESET);
 
                     // Sets the current order to null so the order screen can return to the home screen.
                     currentOrder = null;
@@ -958,7 +972,7 @@ public class UserInterface {
                     return;
 
                 default:
-                    System.out.println("\nInvalid selection. Please enter 1 or 0.");
+                    System.out.println(ConsoleColors.RED + "\nInvalid selection. Please enter 1 or 0." + ConsoleColors.RESET);
             }
         }
     }
@@ -969,6 +983,6 @@ public class UserInterface {
         // Sets the current order to null to clear the order after cancel.
         currentOrder = null;
         System.out.println();
-        System.out.println("Your order has been canceled.");
+        System.out.println(ConsoleColors.YELLOW + "Your order has been canceled." + ConsoleColors.RESET);
     }
 }
