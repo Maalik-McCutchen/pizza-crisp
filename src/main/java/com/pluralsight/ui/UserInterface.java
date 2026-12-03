@@ -100,21 +100,25 @@ public class UserInterface {
             System.out.println(ConsoleColors.ORANGE + "================================" + ConsoleColors.RESET);
             System.out.println();
 
+            System.out.println(ConsoleColors.ORANGE + "----- YOUR ORDER SUMMARY -----" + ConsoleColors.RESET);
+            System.out.println();
             // Checks if the order is empty before displaying the order details.
             if (currentOrder.isEmpty()) {
                 System.out.println("Your current order is empty.");
                 System.out.println();
             } else {
                 // Displays all the products and the total price.
-                System.out.println(currentOrder + "\n\nOrder Total: $" + currentOrder.getTotal());
+                System.out.println(currentOrder + ConsoleColors.GREEN + "\n\nOrder Total: $" + currentOrder.getTotal() + ConsoleColors.RESET);
                 System.out.println();
             }
-
+            System.out.println(ConsoleColors.ORANGE + "ORDER MENU" + ConsoleColors.RESET);
+            System.out.println(ConsoleColors.GRAY + "________________________________" + ConsoleColors.RESET);
             System.out.println(ConsoleColors.ORANGE + "1) " + ConsoleColors.WHITE + "Add Pizza" + ConsoleColors.RESET);
             System.out.println(ConsoleColors.ORANGE + "2) " + ConsoleColors.WHITE + "Add Drink" + ConsoleColors.RESET);
             System.out.println(ConsoleColors.ORANGE + "3) " + ConsoleColors.WHITE + "Add Garlic Knots" + ConsoleColors.RESET);
             System.out.println(ConsoleColors.ORANGE + "4) " + ConsoleColors.WHITE + "Checkout" + ConsoleColors.RESET);
             System.out.println(ConsoleColors.ORANGE + "0) " + ConsoleColors.WHITE + "Cancel Order" + ConsoleColors.RESET);
+            System.out.println(ConsoleColors.GRAY + "________________________________" + ConsoleColors.RESET);
             System.out.println();
 
             System.out.print(ConsoleColors.YELLOW + "Enter your choice: " + ConsoleColors.RESET);
@@ -170,16 +174,20 @@ public class UserInterface {
         // Keeps asking until the customer selects a valid crust.
         while (running) {
             System.out.println();
-            System.out.println("===== SELECT CRUST =====");
+            System.out.println(ConsoleColors.ORANGE + "================================" + ConsoleColors.RESET);
+            System.out.println(ConsoleColors.ORANGE + "SELECT CRUST" + ConsoleColors.RESET);
+            System.out.println(ConsoleColors.ORANGE + "================================" + ConsoleColors.RESET);
             System.out.println();
 
-            System.out.println("1. Thin");
-            System.out.println("2. Regular");
-            System.out.println("3. Thick");
-            System.out.println("4. Cauliflower");
+            System.out.println(ConsoleColors.GRAY + "________________________________" + ConsoleColors.RESET);
+            System.out.println(ConsoleColors.ORANGE + "1) " + ConsoleColors.WHITE + "Thin" + ConsoleColors.RESET);
+            System.out.println(ConsoleColors.ORANGE + "2) " + ConsoleColors.WHITE + "Regular" + ConsoleColors.RESET);
+            System.out.println(ConsoleColors.ORANGE + "3) " + ConsoleColors.WHITE + "Thick" + ConsoleColors.RESET);
+            System.out.println(ConsoleColors.ORANGE + "4) " + ConsoleColors.WHITE + "Cauliflower" + ConsoleColors.RESET);
+            System.out.println(ConsoleColors.GRAY + "________________________________" + ConsoleColors.RESET);
             System.out.println();
 
-            System.out.print("Enter your choice: ");
+            System.out.print(ConsoleColors.YELLOW + "Enter your choice: " + ConsoleColors.RESET);
 
             // Checks for invalid input before reading the customers choice.
             if (!myScanner.hasNextInt()) {
@@ -227,15 +235,19 @@ public class UserInterface {
         // Keeps asking until the customer selects a valid pizza size.
         while (running) {
             System.out.println();
-            System.out.println("===== SELECT PIZZA SIZE =====");
+            System.out.println(ConsoleColors.ORANGE + "================================" + ConsoleColors.RESET);
+            System.out.println(ConsoleColors.ORANGE + "SELECT PIZZA SIZE" + ConsoleColors.RESET);
+            System.out.println(ConsoleColors.ORANGE + "================================" + ConsoleColors.RESET);
             System.out.println();
 
-            System.out.println("1. (8-inch) - $8.50");
-            System.out.println("2. (12-inch) - $12.00");
-            System.out.println("3. (16-inch) - $16.50");
+            System.out.println(ConsoleColors.GRAY + "________________________________" + ConsoleColors.RESET);
+            System.out.println(ConsoleColors.ORANGE + "1. " + ConsoleColors.WHITE + "(8-inch) - " + ConsoleColors.GREEN + "$8.50" + ConsoleColors.RESET);
+            System.out.println(ConsoleColors.ORANGE + "2. " + ConsoleColors.WHITE + "(12-inch) - " + ConsoleColors.GREEN + "$12.00" + ConsoleColors.RESET);
+            System.out.println(ConsoleColors.ORANGE + "3. " + ConsoleColors.WHITE + "(16-inch) - " + ConsoleColors.GREEN + "$16.50" + ConsoleColors.RESET);
+            System.out.println(ConsoleColors.GRAY + "________________________________" + ConsoleColors.RESET);
             System.out.println();
 
-            System.out.print("Enter your choice: ");
+            System.out.print(ConsoleColors.YELLOW + "Enter your choice: " + ConsoleColors.RESET);
 
             // Checks for invalid input before reading the customers choice.
             if (!myScanner.hasNextInt()) {
@@ -284,19 +296,23 @@ public class UserInterface {
             String meat = "";
 
             System.out.println();
-            System.out.println("===== SELECT MEAT TOPPINGS =====");
+            System.out.println(ConsoleColors.ORANGE + "================================" + ConsoleColors.RESET);
+            System.out.println(ConsoleColors.ORANGE + "SELECT MEAT TOPPINGS" + ConsoleColors.RESET);
+            System.out.println(ConsoleColors.ORANGE + "================================" + ConsoleColors.RESET);
             System.out.println();
 
-            System.out.println("1. Pepperoni");
-            System.out.println("2. Sausage");
-            System.out.println("3. Ham");
-            System.out.println("4. Bacon");
-            System.out.println("5. Chicken");
-            System.out.println("6. Meatball");
-            System.out.println("0. Done selecting meats");
+            System.out.println(ConsoleColors.GRAY + "________________________________" + ConsoleColors.RESET);
+            System.out.println(ConsoleColors.ORANGE + "1. " + ConsoleColors.WHITE + "Pepperoni" + ConsoleColors.RESET);
+            System.out.println(ConsoleColors.ORANGE + "2. " + ConsoleColors.WHITE + "Sausage" + ConsoleColors.RESET);
+            System.out.println(ConsoleColors.ORANGE + "3. " + ConsoleColors.WHITE + "Ham" + ConsoleColors.RESET);
+            System.out.println(ConsoleColors.ORANGE + "4. " + ConsoleColors.WHITE + "Bacon" + ConsoleColors.RESET);
+            System.out.println(ConsoleColors.ORANGE + "5. " + ConsoleColors.WHITE + "Chicken" + ConsoleColors.RESET);
+            System.out.println(ConsoleColors.ORANGE + "6. " + ConsoleColors.WHITE + "Meatball" + ConsoleColors.RESET);
+            System.out.println(ConsoleColors.ORANGE + "0. " + ConsoleColors.WHITE + "Done selecting meats" + ConsoleColors.RESET);
+            System.out.println(ConsoleColors.GRAY + "________________________________" + ConsoleColors.RESET);
             System.out.println();
 
-            System.out.print("Enter your choice: ");
+            System.out.print(ConsoleColors.YELLOW + "Enter your choice: " + ConsoleColors.RESET);
 
             // Checks for invalid input before reading the customers choice.
             if (!myScanner.hasNextInt()) {
@@ -351,14 +367,20 @@ public class UserInterface {
                 while (userSelectExtra) {
 
                     System.out.println();
-                    System.out.println("Would you like extra " + meat + "?");
+                    System.out.println(ConsoleColors.ORANGE + "================================" + ConsoleColors.RESET);
+                    System.out.println(ConsoleColors.ORANGE + "EXTRA MEAT" + ConsoleColors.RESET);
+                    System.out.println(ConsoleColors.ORANGE + "================================" + ConsoleColors.RESET);
                     System.out.println();
 
-                    System.out.println("1. Yes");
-                    System.out.println("2. No");
+                    System.out.println(ConsoleColors.WHITE + "Would you like extra " + meat + "?" + ConsoleColors.RESET);
+
+                    System.out.println(ConsoleColors.GRAY + "________________________________" + ConsoleColors.RESET);
+                    System.out.println(ConsoleColors.ORANGE + "1. " + ConsoleColors.WHITE + "Yes" + ConsoleColors.RESET);
+                    System.out.println(ConsoleColors.ORANGE + "2. " + ConsoleColors.WHITE + "No" + ConsoleColors.RESET);
+                    System.out.println(ConsoleColors.GRAY + "________________________________" + ConsoleColors.RESET);
                     System.out.println();
 
-                    System.out.print("Enter your choice: ");
+                    System.out.print(ConsoleColors.YELLOW + "Enter your choice: " + ConsoleColors.RESET);
 
                     // Checks for invalid input before reading the customers choice.
                     if (!myScanner.hasNextInt()) {
@@ -405,18 +427,22 @@ public class UserInterface {
             String cheese = "";
 
             System.out.println();
-            System.out.println("===== SELECT CHEESE TOPPINGS =====");
+            System.out.println(ConsoleColors.ORANGE + "================================" + ConsoleColors.RESET);
+            System.out.println(ConsoleColors.ORANGE + "SELECT CHEESE TOPPINGS" + ConsoleColors.RESET);
+            System.out.println(ConsoleColors.ORANGE + "================================" + ConsoleColors.RESET);
             System.out.println();
 
-            System.out.println("1. Mozzarella");
-            System.out.println("2. Parmesan");
-            System.out.println("3. Ricotta");
-            System.out.println("4. Goat Cheese");
-            System.out.println("5. Feta");
-            System.out.println("0. Done selecting cheeses");
+            System.out.println(ConsoleColors.GRAY + "________________________________" + ConsoleColors.RESET);
+            System.out.println(ConsoleColors.ORANGE + "1. " + ConsoleColors.WHITE + "Mozzarella" + ConsoleColors.RESET);
+            System.out.println(ConsoleColors.ORANGE + "2. " + ConsoleColors.WHITE + "Parmesan" + ConsoleColors.RESET);
+            System.out.println(ConsoleColors.ORANGE + "3. " + ConsoleColors.WHITE + "Ricotta" + ConsoleColors.RESET);
+            System.out.println(ConsoleColors.ORANGE + "4. " + ConsoleColors.WHITE + "Goat Cheese" + ConsoleColors.RESET);
+            System.out.println(ConsoleColors.ORANGE + "5. " + ConsoleColors.WHITE + "Feta" + ConsoleColors.RESET);
+            System.out.println(ConsoleColors.ORANGE + "0. " + ConsoleColors.WHITE + "Done selecting cheeses" + ConsoleColors.RESET);
+            System.out.println(ConsoleColors.GRAY + "________________________________" + ConsoleColors.RESET);
             System.out.println();
 
-            System.out.print("Enter your choice: ");
+            System.out.print(ConsoleColors.YELLOW + "Enter your choice: " + ConsoleColors.RESET);
 
             // Checks for invalid input before reading the customers choice.
             if (!myScanner.hasNextInt()) {
@@ -467,14 +493,20 @@ public class UserInterface {
                 while (userSelectExtra) {
 
                     System.out.println();
-                    System.out.println("Would you like extra " + cheese + "?");
+                    System.out.println(ConsoleColors.ORANGE + "================================" + ConsoleColors.RESET);
+                    System.out.println(ConsoleColors.ORANGE + "EXTRA CHEESE" + ConsoleColors.RESET);
+                    System.out.println(ConsoleColors.ORANGE + "================================" + ConsoleColors.RESET);
                     System.out.println();
 
-                    System.out.println("1. Yes");
-                    System.out.println("2. No");
+                    System.out.println(ConsoleColors.WHITE + "Would you like extra " + cheese + "?" + ConsoleColors.RESET);
+
+                    System.out.println(ConsoleColors.GRAY + "________________________________" + ConsoleColors.RESET);
+                    System.out.println(ConsoleColors.ORANGE + "1. " + ConsoleColors.WHITE + "Yes" + ConsoleColors.RESET);
+                    System.out.println(ConsoleColors.ORANGE + "2. " + ConsoleColors.WHITE + "No" + ConsoleColors.RESET);
+                    System.out.println(ConsoleColors.GRAY + "________________________________" + ConsoleColors.RESET);
                     System.out.println();
 
-                    System.out.print("Enter your choice: ");
+                    System.out.print(ConsoleColors.YELLOW + "Enter your choice: " + ConsoleColors.RESET);
 
                     // Checks for invalid input before reading the customers choice.
                     if (!myScanner.hasNextInt()) {
@@ -520,22 +552,26 @@ public class UserInterface {
             String regularToppings = "";
 
             System.out.println();
-            System.out.println("===== SELECT REGULAR TOPPINGS =====");
+            System.out.println(ConsoleColors.ORANGE + "================================" + ConsoleColors.RESET);
+            System.out.println(ConsoleColors.ORANGE + "SELECT REGULAR TOPPINGS" + ConsoleColors.RESET);
+            System.out.println(ConsoleColors.ORANGE + "================================" + ConsoleColors.RESET);
             System.out.println();
 
-            System.out.println("1. Onions");
-            System.out.println("2. Mushrooms");
-            System.out.println("3. Bell Peppers");
-            System.out.println("4. Olives");
-            System.out.println("5. Tomatoes");
-            System.out.println("6. Spinach");
-            System.out.println("7. Basil");
-            System.out.println("8. Pineapple");
-            System.out.println("9. Anchovies");
-            System.out.println("0. Done selecting regular toppings");
+            System.out.println(ConsoleColors.GRAY + "________________________________" + ConsoleColors.RESET);
+            System.out.println(ConsoleColors.ORANGE + "1. " + ConsoleColors.WHITE + "Onions" + ConsoleColors.RESET);
+            System.out.println(ConsoleColors.ORANGE + "2. " + ConsoleColors.WHITE + "Mushrooms" + ConsoleColors.RESET);
+            System.out.println(ConsoleColors.ORANGE + "3. " + ConsoleColors.WHITE + "Bell Peppers" + ConsoleColors.RESET);
+            System.out.println(ConsoleColors.ORANGE + "4. " + ConsoleColors.WHITE + "Olives" + ConsoleColors.RESET);
+            System.out.println(ConsoleColors.ORANGE + "5. " + ConsoleColors.WHITE + "Tomatoes" + ConsoleColors.RESET);
+            System.out.println(ConsoleColors.ORANGE + "6. " + ConsoleColors.WHITE + "Spinach" + ConsoleColors.RESET);
+            System.out.println(ConsoleColors.ORANGE + "7. " + ConsoleColors.WHITE + "Basil" + ConsoleColors.RESET);
+            System.out.println(ConsoleColors.ORANGE + "8. " + ConsoleColors.WHITE + "Pineapple" + ConsoleColors.RESET);
+            System.out.println(ConsoleColors.ORANGE + "9. " + ConsoleColors.WHITE + "Anchovies" + ConsoleColors.RESET);
+            System.out.println(ConsoleColors.ORANGE + "0. " + ConsoleColors.WHITE + "Done selecting regular toppings" + ConsoleColors.RESET);
+            System.out.println(ConsoleColors.GRAY + "________________________________" + ConsoleColors.RESET);
             System.out.println();
 
-            System.out.print("Enter your choice: ");
+            System.out.print(ConsoleColors.YELLOW + "Enter your choice: " + ConsoleColors.RESET);
 
             // Checks for invalid input before reading the customers choice.
             if (!myScanner.hasNextInt()) {
@@ -611,19 +647,23 @@ public class UserInterface {
             String sauce = "";
 
             System.out.println();
-            System.out.println("===== SELECT SAUCES =====");
+            System.out.println(ConsoleColors.ORANGE + "================================" + ConsoleColors.RESET);
+            System.out.println(ConsoleColors.ORANGE + "SELECT SAUCE TOPPINGS" + ConsoleColors.RESET);
+            System.out.println(ConsoleColors.ORANGE + "================================" + ConsoleColors.RESET);
             System.out.println();
 
-            System.out.println("1. Marinara");
-            System.out.println("2. Alfredo");
-            System.out.println("3. Pesto");
-            System.out.println("4. Bbq");
-            System.out.println("5. Buffalo");
-            System.out.println("6. Olive Oil");
-            System.out.println("0. Done selecting sauce");
+            System.out.println(ConsoleColors.GRAY + "________________________________" + ConsoleColors.RESET);
+            System.out.println(ConsoleColors.ORANGE + "1. " + ConsoleColors.WHITE + "Marinara" + ConsoleColors.RESET);
+            System.out.println(ConsoleColors.ORANGE + "2. " + ConsoleColors.WHITE + "Alfredo" + ConsoleColors.RESET);
+            System.out.println(ConsoleColors.ORANGE + "3. " + ConsoleColors.WHITE + "Pesto" + ConsoleColors.RESET);
+            System.out.println(ConsoleColors.ORANGE + "4. " + ConsoleColors.WHITE + "BBQ" + ConsoleColors.RESET);
+            System.out.println(ConsoleColors.ORANGE + "5. " + ConsoleColors.WHITE + "Buffalo" + ConsoleColors.RESET);
+            System.out.println(ConsoleColors.ORANGE + "6. " + ConsoleColors.WHITE + "Olive Oil" + ConsoleColors.RESET);
+            System.out.println(ConsoleColors.ORANGE + "0. " + ConsoleColors.WHITE + "Done selecting sauce" + ConsoleColors.RESET);
+            System.out.println(ConsoleColors.GRAY + "________________________________" + ConsoleColors.RESET);
             System.out.println();
 
-            System.out.print("Enter your choice: ");
+            System.out.print(ConsoleColors.YELLOW + "Enter your choice: " + ConsoleColors.RESET);
 
             // Checks for invalid input before reading the customers choice.
             if (!myScanner.hasNextInt()) {
@@ -649,7 +689,7 @@ public class UserInterface {
                     break;
 
                 case 4:
-                    sauce = "Bbq";
+                    sauce = "BBQ";
                     break;
 
                 case 5:
@@ -685,14 +725,20 @@ public class UserInterface {
         while (running) {
 
             System.out.println();
-            System.out.println("Would you like stuffed crust?");
+            System.out.println(ConsoleColors.ORANGE + "================================" + ConsoleColors.RESET);
+            System.out.println(ConsoleColors.ORANGE + "STUFFED CRUST" + ConsoleColors.RESET);
+            System.out.println(ConsoleColors.ORANGE + "================================" + ConsoleColors.RESET);
             System.out.println();
 
-            System.out.println("1. Yes");
-            System.out.println("2. No");
+            System.out.println(ConsoleColors.WHITE + "Would you like stuffed crust?" + ConsoleColors.RESET);
+
+            System.out.println(ConsoleColors.GRAY + "________________________________" + ConsoleColors.RESET);
+            System.out.println(ConsoleColors.ORANGE + "1. " + ConsoleColors.WHITE + "Yes" + ConsoleColors.RESET);
+            System.out.println(ConsoleColors.ORANGE + "2. " + ConsoleColors.WHITE + "No" + ConsoleColors.RESET);
+            System.out.println(ConsoleColors.GRAY + "________________________________" + ConsoleColors.RESET);
             System.out.println();
 
-            System.out.print("Enter your choice: ");
+            System.out.print(ConsoleColors.YELLOW + "Enter your choice: " + ConsoleColors.RESET);
 
             // Checks for invalid input before reading the customers choice.
             if (!myScanner.hasNextInt()) {
@@ -733,15 +779,19 @@ public class UserInterface {
         while (running) {
 
             System.out.println();
-            System.out.println("===== SELECT DRINK SIZE =====");
+            System.out.println(ConsoleColors.ORANGE + "================================" + ConsoleColors.RESET);
+            System.out.println(ConsoleColors.ORANGE + "SELECT DRINK SIZE" + ConsoleColors.RESET);
+            System.out.println(ConsoleColors.ORANGE + "================================" + ConsoleColors.RESET);
             System.out.println();
 
-            System.out.println("1. Small - $2.00");
-            System.out.println("2. Medium - $2.50");
-            System.out.println("3. Large - $3.00");
+            System.out.println(ConsoleColors.GRAY + "________________________________" + ConsoleColors.RESET);
+            System.out.println(ConsoleColors.ORANGE + "1. " + ConsoleColors.WHITE + "Small - " + ConsoleColors.GREEN + "$2.00" + ConsoleColors.RESET);
+            System.out.println(ConsoleColors.ORANGE + "2. " + ConsoleColors.WHITE + "Medium - " + ConsoleColors.GREEN + "$2.50" + ConsoleColors.RESET);
+            System.out.println(ConsoleColors.ORANGE + "3. " + ConsoleColors.WHITE + "Large - " + ConsoleColors.GREEN + "$3.00" + ConsoleColors.RESET);
+            System.out.println(ConsoleColors.GRAY + "________________________________" + ConsoleColors.RESET);
             System.out.println();
 
-            System.out.print("Enter your choice: ");
+            System.out.print(ConsoleColors.YELLOW + "Enter your choice: " + ConsoleColors.RESET);
 
             // Checks for invalid input before reading the customers choice.
             if (!myScanner.hasNextInt()) {
@@ -781,16 +831,20 @@ public class UserInterface {
         while (running) {
 
             System.out.println();
-            System.out.println("===== SELECT DRINK FLAVOR =====");
+            System.out.println(ConsoleColors.ORANGE + "================================" + ConsoleColors.RESET);
+            System.out.println(ConsoleColors.ORANGE + "SELECT DRINK FLAVOR" + ConsoleColors.RESET);
+            System.out.println(ConsoleColors.ORANGE + "================================" + ConsoleColors.RESET);
             System.out.println();
 
-            System.out.println("1. Cola");
-            System.out.println("2. Lemonade");
-            System.out.println("3. Iced Tea");
-            System.out.println("4. Water");
+            System.out.println(ConsoleColors.GRAY + "________________________________" + ConsoleColors.RESET);
+            System.out.println(ConsoleColors.ORANGE + "1. " + ConsoleColors.WHITE + "Cola" + ConsoleColors.RESET);
+            System.out.println(ConsoleColors.ORANGE + "2. " + ConsoleColors.WHITE + "Lemonade" + ConsoleColors.RESET);
+            System.out.println(ConsoleColors.ORANGE + "3. " + ConsoleColors.WHITE + "Iced Tea" + ConsoleColors.RESET);
+            System.out.println(ConsoleColors.ORANGE + "4. " + ConsoleColors.WHITE + "Water" + ConsoleColors.RESET);
+            System.out.println(ConsoleColors.GRAY + "________________________________" + ConsoleColors.RESET);
             System.out.println();
 
-            System.out.print("Enter your choice: ");
+            System.out.print(ConsoleColors.YELLOW + "Enter your choice: " + ConsoleColors.RESET);
 
             // Checks for invalid input before reading the customers choice.
             if (!myScanner.hasNextInt()) {
@@ -849,11 +903,16 @@ public class UserInterface {
         }
 
         System.out.println();
-        System.out.println("===== CHECKOUT =====");
+        System.out.println(ConsoleColors.ORANGE + "================================" + ConsoleColors.RESET);
+        System.out.println(ConsoleColors.ORANGE + "CHECKOUT" + ConsoleColors.RESET);
+        System.out.println(ConsoleColors.ORANGE + "================================" + ConsoleColors.RESET);
+        System.out.println();
+
+        System.out.println(ConsoleColors.ORANGE + "----- YOUR ORDER SUMMARY -----" + ConsoleColors.RESET);
         System.out.println();
 
         // Displays all the products and the total price before checkout.
-        System.out.println(currentOrder + "\n\nOrder Total: $" + currentOrder.getTotal());
+        System.out.println(currentOrder + ConsoleColors.GREEN + "\n\nOrder Total: $" + currentOrder.getTotal() + ConsoleColors.RESET);
         System.out.println();
 
         boolean running = true;
@@ -861,11 +920,14 @@ public class UserInterface {
         // Keeps asking until the customer confirms or cancels checkout.
         while (running) {
 
-            System.out.println("1. Confirm Checkout");
-            System.out.println("0. Cancel Checkout");
+            System.out.println(ConsoleColors.ORANGE + "CHECKOUT MENU" + ConsoleColors.RESET);
+            System.out.println(ConsoleColors.GRAY + "________________________________" + ConsoleColors.RESET);
+            System.out.println(ConsoleColors.ORANGE + "1. " + ConsoleColors.WHITE + "Confirm Checkout" + ConsoleColors.RESET);
+            System.out.println(ConsoleColors.ORANGE + "0. " + ConsoleColors.WHITE + "Cancel Checkout" + ConsoleColors.RESET);
+            System.out.println(ConsoleColors.GRAY + "________________________________" + ConsoleColors.RESET);
             System.out.println();
 
-            System.out.print("Enter your choice: ");
+            System.out.print(ConsoleColors.YELLOW + "Enter your choice: " + ConsoleColors.RESET);
 
             // Checks for invalid input before reading the customers choice.
             if (!myScanner.hasNextInt()) {
