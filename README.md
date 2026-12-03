@@ -18,22 +18,20 @@
 
 ## Features
 
-<!-- One bullet per thing the app can do, in the order of your menu. Mark bonuses.
-     For an API (Capstone 3), one line per endpoint instead: method, path, what it does.
-     Be honest: list what works. If something is half done, say so under Future Work instead.
-     Example:
-     - Shows every product in the store
-     - Searches products by name (bonus) -->
-
--
--
--
+- Start a new order.
+- Customize pizzas with four crust types and three pizza sizes.
+- Select multiple meat and cheese toppings with the option to add extra portions.
+- Choose regular toppings, sauces, and stuffed crust at no additional cost.
+- Add drinks with different sizes and flavors.
+- Add garlic knots as a side item.
+- View current order details and automatically calculated prices.
+- Review and confirm orders at checkout.
+- Automatically generate and save receipt files.
+- Cancel an order and return to the home screen.
+- User input and display error messages for invalid selections.
+- Calculate prices and organize order details.
 
 ## User Stories
-
-<!-- The stories you worked from, one per bullet, in the format you learned in Workbook 3b:
-     As a [type of user], I want [some goal] so that [some reason].
-     Same text as the cards on your GitHub project board. -->
 
 - As a customer, I want to start a new order so that I can order food and drinks.
 - As a customer, I want to select my pizza size and crust so that I can customize my pizza.
@@ -43,8 +41,8 @@
 - As a customer, I want to add garlic knots to my order so that I can have a side item with my order.
 - As a customer, I want to view my order details and total price so that I can know my selections and how much my order costs before checking out.
 - As a customer, I want to confirm my order so that I can receive a receipt of my order.
-- As a customer, I want to be able to cancel my current order so that if I change my mind about my order.
-- As a user, I want an Informational README, so that I can understand the application's purpose, features, and how to run it.
+- As a customer, I want to be able to cancel my current order so that I can start over if I change my mind.
+- As a user, I want an Informational README so that I can understand the application's purpose, features, and how to run it.
 
 ## Setup
 
@@ -58,8 +56,8 @@
 1. Clone this repository, or download it as a zip and unzip it.
 2. In IntelliJ: File > Open, pick the project folder (the one that holds `pom.xml`), press Open.
 3. Wait for IntelliJ to finish indexing (progress bar at the bottom).
-4. Open `src/main/java/com/pluralsight/YourMainClassName.java`. <!-- replace YourMainClassName with the class that has main -->
-5. Right-click inside the file and choose Run 'YourMainClassName.main()'.
+4. Open `src/main/java/com/pluralsight/Program.java`.
+5. Right-click inside the file and choose Run 'Program.main()'.
 
 ### Data and configuration
 
