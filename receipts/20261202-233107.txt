@@ -1,0 +1,11 @@
+8-inch Pizza - $9.55
+Crust: Thin
+Meats: None
+Cheese: Extra Mozzarella
+Regular Toppings: None
+Sauce: Marinara
+Stuffed Crust: No
+Large Lemonade - $3.00
+Garlic Knots - $1.50
+
+Order Total: $14.05

@@ -1,26 +1,20 @@
-# Project Title
+# Pizza Crisp
 
-<!-- HOW TO USE THIS TEMPLATE
-     Save it as README.md at the root of your project, next to pom.xml. Replace every comment like this one
-     with your own text; comments do not show on GitHub, so what you leave untouched shows as an empty heading.
-     Two sections are optional and say so: Class Diagram, and Data and configuration. When your project does not
-     need one, delete the whole section, heading included. Every other section stays. -->
-
-<!-- One sentence under the title: what the app is, for whom.
-     Example: A console app that keeps a store's inventory in a csv file and lets a clerk search it. -->
+- A Java-based pizza ordering system that allows customers to customize their pizzas, manage their orders, and complete checkout.
 
 ## Description of the Project
 
-<!-- Three to five sentences. What the application does, who uses it, what problem it solves.
-     Write it for someone who has never seen the workbook: a recruiter, a classmate, you in six months. -->
+- Pizza Crisp is a Java application that simulates a pizza restaurants ordering system. 
+  Customers can customize their pizzas by selecting different crusts, sizes, toppings, sauces, and stuffed crust options. 
+  Customers can also add drinks and garlic knots to their orders. 
+  The application automatically calculates the total price, allows customers to review their orders, and generates a receipt on checkout. 
+  This application provides a simple and convenient way for customers to customize and manage their orders. 
 
 ## Class Diagram
 
-<!-- OPTIONAL. Only when the project asks for one (Capstone 2 onward). Export the diagram as a PNG into the
-     images folder and keep the line below. If your project has no class diagram, delete this whole section,
-     heading included. -->
-
 ![Class Diagram](images/the-pizza-class-diagram.png)
+
+[Download Class Diagram](images/the-pizza-class-diagram.drawio)
 
 ## Features
 
