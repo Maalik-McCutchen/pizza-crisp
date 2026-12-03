@@ -9,8 +9,15 @@ import com.pluralsight.toppings.Cheese;
 import com.pluralsight.toppings.Meat;
 import com.pluralsight.toppings.RegularTopping;
 import com.pluralsight.toppings.Sauce;
-
 import java.util.Scanner;
+
+/*
+Handles the menus and customer input for pizza licious.
+Uses a Scanner to read the customers choices.
+Stores the customers current order using the Order class.
+Uses ReceiptFileManager to save receipts after checkout.
+Allows customers to add products, customize pizzas, check out, and cancel their orders.
+*/
 
 public class UserInterface {
 
@@ -18,14 +25,17 @@ public class UserInterface {
     private Order currentOrder;
     private ReceiptFileManager receiptFileManager;
 
+    // This constructor creates a Scanner to read the customers input.
     public UserInterface() {
         myScanner = new Scanner(System.in);
     }
 
+    // Displays the home screen and allows the customer to start a new order or exit.
     public void displayHomeScreen() {
 
         boolean running = true;
 
+        // Keeps displaying the home screen until the customer chooses to exit.
         while (running) {
             System.out.println();
             System.out.println("===== PIZZA-LICIOUS =====");
@@ -37,6 +47,9 @@ public class UserInterface {
 
             System.out.print("Enter your choice: ");
 
+            // Checks if the customers input is not a whole number.
+            // Uses .nextLine to clear the invalid input.
+            // Uses continue to restart the loop and ask the customer again.
             if (!myScanner.hasNextInt()) {
                 System.out.println("\nInvalid selection. Please enter 1, or 0.");
                 myScanner.nextLine();
@@ -45,11 +58,15 @@ public class UserInterface {
 
             int choice = myScanner.nextInt();
 
+            // Uses the customers choice to decide what happens next.
             switch (choice) {
+
+                // Creates a new order and opens the order screen.
                 case 1: currentOrder = new Order();
                     displayOrderScreen();
                     break;
 
+                // Stops the home screen loop and exits the program.
                 case 0: running = false;
                     System.out.println("\nThank you for visiting PIZZA-LICIOUS!");
                     break;
@@ -59,24 +76,28 @@ public class UserInterface {
             }
         }
 
+        // Closes the Scanner when the program ends.
         myScanner.close();
-
     }
 
+    // Displays the current order and allows the customer to manage their order.
     public void displayOrderScreen() {
 
         boolean running = true;
 
+        // Keeps displaying the order screen until checkout or cancellation ends the order.
         while (running) {
 
             System.out.println();
             System.out.println("===== ORDER SCREEN =====");
             System.out.println();
 
+            // Checks if the order is empty before displaying the order details.
             if (currentOrder.isEmpty()) {
                 System.out.println("Your current order is empty.");
                 System.out.println();
             } else {
+                // Displays all the products and the total price.
                 System.out.println(currentOrder + "\n\nOrder Total: $" + currentOrder.getTotal());
                 System.out.println();
             }
@@ -90,6 +111,7 @@ public class UserInterface {
 
             System.out.print("Enter your choice: ");
 
+            // Checks for invalid input before reading the customers choice.
             if (!myScanner.hasNextInt()) {
                 System.out.println("\nInvalid selection. Please enter 1, 2, 3, 4, or 0.");
                 myScanner.nextLine();
@@ -98,6 +120,7 @@ public class UserInterface {
 
             int choice = myScanner.nextInt();
 
+            // Calls the correct method based on the customers choice.
             switch (choice) {
 
                 case 1: addPizza();
@@ -111,6 +134,7 @@ public class UserInterface {
 
                 case 4: checkOut();
 
+                // Returns to the home screen if the order has ended.
                 if (currentOrder == null) {
                     running = false;
                 }
@@ -122,18 +146,20 @@ public class UserInterface {
 
                 default:
                     System.out.println("\nInvalid selection. Please enter 1, 2, 3, 4, or 0.");
-
             }
         }
-
     }
 
+    // Allows the customer to customize a pizza and add it to their order.
     public void addPizza() {
 
         boolean running = true;
 
         String crust = "";
 
+        // ----- Crust Selection -----
+
+        // Keeps asking until the customer selects a valid crust.
         while (running) {
             System.out.println();
             System.out.println("===== SELECT CRUST =====");
@@ -147,6 +173,7 @@ public class UserInterface {
 
             System.out.print("Enter your choice: ");
 
+            // Checks for invalid input before reading the customers choice.
             if (!myScanner.hasNextInt()) {
                 System.out.println("\nInvalid selection. Please enter 1, 2, 3, or 4 for crust.");
                 myScanner.nextLine();
@@ -155,40 +182,41 @@ public class UserInterface {
 
             int choice = myScanner.nextInt();
 
+            // Stores the selected crust and ends the loop.
             switch (choice) {
                 case 1:
                     crust = "Thin";
                     running = false;
                     break;
 
-
                 case 2:
                     crust = "Regular";
                     running = false;
                     break;
-
 
                 case 3:
                     crust = "Thick";
                     running = false;
                     break;
 
-
                 case 4:
                     crust = "Cauliflower";
                     running = false;
                     break;
-
 
                 default:
                     System.out.println("\nInvalid selection. Please enter 1, 2, 3, or 4 for crust.");
             }
         }
 
+        // ----- Pizza Size Selection -----
+
+        // Resets running to true so the next menu loop can start.
         running = true;
 
         int size = 0;
 
+        // Keeps asking until the customer selects a valid pizza size.
         while (running) {
             System.out.println();
             System.out.println("===== SELECT PIZZA SIZE =====");
@@ -201,6 +229,7 @@ public class UserInterface {
 
             System.out.print("Enter your choice: ");
 
+            // Checks for invalid input before reading the customers choice.
             if (!myScanner.hasNextInt()) {
                 System.out.println("\nInvalid selection. Please enter 1, 2, or 3 for pizza size.");
                 myScanner.nextLine();
@@ -209,6 +238,7 @@ public class UserInterface {
 
             int choice = myScanner.nextInt();
 
+            // Stores the selected pizza size and ends the loop.
             switch (choice) {
                 case 1:
                     size = 8;
@@ -230,12 +260,19 @@ public class UserInterface {
             }
         }
 
+        // Creates a pizza using the selected crust and size.
+        // Stuffed crust starts as false until the customer makes their choice.
         Pizza storePizza = new Pizza("Pizza", crust, size, false);
 
+        // ----- Meat Topping Selection -----
+
+        // Resets running to true so the next menu loop can start.
         running = true;
 
+        // Allows the customer to select multiple meat toppings or skip meats.
         while (running) {
 
+            // Resets the meat name each time the menu repeats.
             String meat = "";
 
             System.out.println();
@@ -253,6 +290,7 @@ public class UserInterface {
 
             System.out.print("Enter your choice: ");
 
+            // Checks for invalid input before reading the customers choice.
             if (!myScanner.hasNextInt()) {
                 System.out.println("\nInvalid selection. Please enter 1, 2, 3, 4, 5, 6, for meat toppings or 0 to exit meats.");
                 myScanner.nextLine();
@@ -261,6 +299,7 @@ public class UserInterface {
 
             int choice = myScanner.nextInt();
 
+            // Stores the selected meat toppings and ends the loop.
             switch (choice) {
                 case 1:
                     meat = "Pepperoni";
@@ -294,12 +333,13 @@ public class UserInterface {
                     System.out.println("\nInvalid selection. Please enter 1, 2, 3, 4, 5, 6, for meat toppings or 0 to exit meats.");
             }
 
+            // Only asks about extra meat if a valid meat topping was selected.
             if (!meat.isEmpty()) {
 
                 boolean extra = false;
-
                 boolean userSelectExtra = true;
 
+                // Keeps asking until the customer selects yes or no for extra meat.
                 while (userSelectExtra) {
 
                     System.out.println();
@@ -312,6 +352,7 @@ public class UserInterface {
 
                     System.out.print("Enter your choice: ");
 
+                    // Checks for invalid input before reading the customers choice.
                     if (!myScanner.hasNextInt()) {
                         System.out.println("\nInvalid selection. Please enter 1 for yes or 2 for no extra meat");
                         myScanner.nextLine();
@@ -320,6 +361,7 @@ public class UserInterface {
 
                     int extraChoice = myScanner.nextInt();
 
+                    // Stores the extra meat choice using a boolean.
                     switch (extraChoice) {
 
                         case 1:
@@ -337,16 +379,21 @@ public class UserInterface {
                     }
                 }
 
+                // Creates the meat topping and adds it to the pizza.
                 Meat storeMeats = new Meat(meat, extra);
                 storePizza.addTopping(storeMeats);
             }
-
         }
 
+        // ----- Cheese Topping Selection -----
+
+        // Resets running to true so the next menu loop can start.
         running = true;
 
+        // Allows the customer to select multiple cheese toppings or skip cheeses.
         while (running) {
 
+            // Resets the cheese name each time the menu repeats.
             String cheese = "";
 
             System.out.println();
@@ -363,6 +410,7 @@ public class UserInterface {
 
             System.out.print("Enter your choice: ");
 
+            // Checks for invalid input before reading the customers choice.
             if (!myScanner.hasNextInt()) {
                 System.out.println("\nInvalid selection. Please enter 1, 2, 3, 4, 5, for cheese toppings or 0 to exit cheeses.");
                 myScanner.nextLine();
@@ -371,6 +419,7 @@ public class UserInterface {
 
             int choice = myScanner.nextInt();
 
+            // Stores the selected cheese toppings and ends the loop.
             switch (choice) {
                 case 1:
                     cheese = "Mozzarella";
@@ -400,12 +449,13 @@ public class UserInterface {
                     System.out.println("\nInvalid selection. Please enter 1, 2, 3, 4, 5, for cheese toppings or 0 to exit cheeses.");
             }
 
+            // Only asks about extra cheese if a valid cheese topping was selected.
             if (!cheese.isEmpty()) {
 
                 boolean extra = false;
-
                 boolean userSelectExtra = true;
 
+                // Keeps asking until the customer selects yes or no for extra cheese.
                 while (userSelectExtra) {
 
                     System.out.println();
@@ -418,6 +468,7 @@ public class UserInterface {
 
                     System.out.print("Enter your choice: ");
 
+                    // Checks for invalid input before reading the customers choice.
                     if (!myScanner.hasNextInt()) {
                         System.out.println("\nInvalid selection. Please enter 1 for yes or 2 for no extra cheese");
                         myScanner.nextLine();
@@ -426,6 +477,7 @@ public class UserInterface {
 
                     int extraChoice = myScanner.nextInt();
 
+                    // Stores the extra cheese choice using a boolean.
                     switch (extraChoice) {
 
                         case 1:
@@ -443,13 +495,18 @@ public class UserInterface {
                     }
                 }
 
+                // Creates the cheese topping and adds it to the pizza.
                 Cheese cheeses = new Cheese(cheese, extra);
                 storePizza.addTopping(cheeses);
             }
         }
 
+        // ----- Regular Topping Selection -----
+
+        // Resets running to true so the next menu loop can start.
         running = true;
 
+        // Allows the customer to select multiple regular toppings or skip them.
         while (running) {
 
             String regularToppings = "";
@@ -472,6 +529,7 @@ public class UserInterface {
 
             System.out.print("Enter your choice: ");
 
+            // Checks for invalid input before reading the customers choice.
             if (!myScanner.hasNextInt()) {
                 System.out.println("\nInvalid selection. Please enter 1, 2, 3, 4, 5, 6, 7, 8, 9 for regular toppings or 0 to exit regular toppings.");
                 myScanner.nextLine();
@@ -480,6 +538,7 @@ public class UserInterface {
 
             int choice = myScanner.nextInt();
 
+            // Stores the selected regular toppings and ends the loop.
             switch (choice) {
                 case 1:
                     regularToppings = "Onions";
@@ -525,6 +584,7 @@ public class UserInterface {
                     System.out.println("\nInvalid selection. Please enter 1, 2, 3, 4, 5, 6, 7, 8, 9 for regular toppings or 0 to exit regular toppings.");
             }
 
+            // Only creates and adds a regular topping if a valid topping was selected.
             if (!regularToppings.isEmpty()) {
 
                 RegularTopping storeRegularToppings = new RegularTopping(regularToppings);
@@ -532,8 +592,12 @@ public class UserInterface {
             }
         }
 
+        // ----- Sauce Selection -----
+
+        // Resets running to true so the next menu loop can start.
         running = true;
 
+        // Allows the customer to select multiple sauces or skip sauces.
         while (running) {
 
             String sauce = "";
@@ -553,12 +617,14 @@ public class UserInterface {
 
             System.out.print("Enter your choice: ");
 
+            // Checks for invalid input before reading the customers choice.
             if (!myScanner.hasNextInt()) {
                 System.out.println("\nInvalid selection. Please enter 1, 2, 3, 4, 5, 6, for sauce or 0 to exit sauce.");
                 myScanner.nextLine();
                 continue;
             }
 
+            // Stores the selected sauce toppings and ends the loop.
             int choice = myScanner.nextInt();
 
             switch (choice) {
@@ -594,6 +660,7 @@ public class UserInterface {
                     System.out.println("\nInvalid selection. Please enter 1, 2, 3, 4, 5, 6, for sauce or 0 to exit sauce.");
             }
 
+            // Only creates and adds a sauce if a valid sauce was selected.
             if (!sauce.isEmpty()) {
 
                 Sauce storeSauce = new Sauce(sauce);
@@ -601,8 +668,12 @@ public class UserInterface {
             }
         }
 
+        // ----- Stuffed Crust Selection -----
+
+        // Resets running to true so the next menu loop can start.
         running = true;
 
+        // Keeps asking until the customer selects yes or no for stuffed crust.
         while (running) {
 
             System.out.println();
@@ -615,6 +686,7 @@ public class UserInterface {
 
             System.out.print("Enter your choice: ");
 
+            // Checks for invalid input before reading the customers choice.
             if (!myScanner.hasNextInt()) {
                 System.out.println("\nInvalid selection. Please enter 1 for yes or 2 for no stuffed crust.");
                 myScanner.nextLine();
@@ -623,6 +695,7 @@ public class UserInterface {
 
             int choice = myScanner.nextInt();
 
+            // Updates the pizzas stuffed crust choice using the setter.
             switch (choice) {
                 case 1: storePizza.setStuffedCrust(true);
                     running = false;
@@ -636,15 +709,19 @@ public class UserInterface {
                     System.out.println("\nInvalid selection. Please enter 1 for yes or 2 for no stuffed crust.");
             }
         }
+        // Adds the completed pizza to the customers current order.
         currentOrder.addProduct(storePizza);
     }
 
+    // Allows the customer to select a drink size and flavor.
     public void addDrink() {
 
         boolean running = true;
-
         String size = "";
 
+        // ----- Drink Size Selection -----
+
+        // Keeps asking until the customer selects a valid drink size.
         while (running) {
 
             System.out.println();
@@ -658,6 +735,7 @@ public class UserInterface {
 
             System.out.print("Enter your choice: ");
 
+            // Checks for invalid input before reading the customers choice.
             if (!myScanner.hasNextInt()) {
                 System.out.println("\nInvalid selection. Please enter 1, 2, or 3 for drink size");
                 myScanner.nextLine();
@@ -666,6 +744,7 @@ public class UserInterface {
 
             int choice = myScanner.nextInt();
 
+            // Stores the selected drink size and ends the loop.
             switch (choice) {
                 case 1: size = "Small";
                     running = false;
@@ -682,13 +761,15 @@ public class UserInterface {
                 default:
                     System.out.println("\nInvalid selection. Please enter 1, 2, or 3 for drink size");
             }
-
         }
 
-        running = true;
+        // ----- Drink Flavor Selection -----
 
+        // Resets running to true so the next menu loop can start.
+        running = true;
         String flavor = "";
 
+        // Keeps asking until the customer selects a valid drink flavor.
         while (running) {
 
             System.out.println();
@@ -703,6 +784,7 @@ public class UserInterface {
 
             System.out.print("Enter your choice: ");
 
+            // Checks for invalid input before reading the customers choice.
             if (!myScanner.hasNextInt()) {
                 System.out.println("\nInvalid selection. Please enter 1, 2, 3, or 4 for drink flavor");
                 myScanner.nextLine();
@@ -711,6 +793,7 @@ public class UserInterface {
 
             int choice = myScanner.nextInt();
 
+            // Stores the selected drink flavor and ends the loop.
             switch (choice) {
                 case 1: flavor = "Cola";
                     running = false;
@@ -733,20 +816,24 @@ public class UserInterface {
             }
         }
 
+        // Creates the drink using the selected size and flavor.
+        // Adds the drink to the customers current order.
         Drink drink = new Drink("Drink", size, flavor);
         currentOrder.addProduct(drink);
-
     }
 
+    // Allows the customer to add garlic knots.
     public void addGarlicKnots() {
 
+        // Creates garlic knots and adds it to the customers current order.
         GarlicKnots garlicKnots = new GarlicKnots("Garlic Knots");
         currentOrder.addProduct(garlicKnots);
-
     }
 
+    // Displays the order details and allows the customer to confirm or cancel checkout.
     public void checkOut() {
 
+        // Prevents the customer from checking out with an empty order.
         if (currentOrder.isEmpty()) {
             System.out.println();
             System.out.println("Your order is empty. Please add an item before checking out.");
@@ -757,11 +844,13 @@ public class UserInterface {
         System.out.println("===== CHECKOUT =====");
         System.out.println();
 
+        // Displays all the products and the total price before checkout.
         System.out.println(currentOrder + "\n\nOrder Total: $" + currentOrder.getTotal());
         System.out.println();
 
         boolean running = true;
 
+        // Keeps asking until the customer confirms or cancels checkout.
         while (running) {
 
             System.out.println("1. Confirm Checkout");
@@ -770,6 +859,7 @@ public class UserInterface {
 
             System.out.print("Enter your choice: ");
 
+            // Checks for invalid input before reading the customers choice.
             if (!myScanner.hasNextInt()) {
                 System.out.println("\nInvalid selection. Please enter 1 or 0.");
                 myScanner.nextLine();
@@ -778,30 +868,35 @@ public class UserInterface {
 
             int choice = myScanner.nextInt();
 
+            // Uses the customers choice to decide what happens next.
             switch (choice) {
 
+                // Creates a ReceiptFileManager and calls saveReceipt to save the order.
                 case 1: receiptFileManager = new ReceiptFileManager();
                     receiptFileManager.saveReceipt(currentOrder);
                     running = false;
                     System.out.println();
                     System.out.println("Your order has been successfully placed!");
                     System.out.println("Thank you for choosing PIZZA-LICIOUS!");
+
+                    // Sets the current order to null so the order screen can return to the home screen.
                     currentOrder = null;
                     break;
 
+                // Cancels the current order and exits the checkout method.
                 case 0: cancelOrder();
                     return;
 
                 default:
                     System.out.println("\nInvalid selection. Please enter 1 or 0.");
             }
-
         }
-
     }
 
+    // Allows the customer to cancel current order.
     public void cancelOrder() {
 
+        // Sets the current order to null to clear the order after cancel.
         currentOrder = null;
         System.out.println();
         System.out.println("Your order has been canceled.");
