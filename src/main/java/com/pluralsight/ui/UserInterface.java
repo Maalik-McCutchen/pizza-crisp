@@ -1,5 +1,6 @@
 package com.pluralsight.ui;
 
+import com.pluralsight.colors.ConsoleColors;
 import com.pluralsight.orders.Order;
 import com.pluralsight.products.Drink;
 import com.pluralsight.products.GarlicKnots;
@@ -37,15 +38,20 @@ public class UserInterface {
 
         // Keeps displaying the home screen until the customer chooses to exit.
         while (running) {
+            System.out.println(ConsoleColors.ORANGE + "================================" + ConsoleColors.RESET);
+            System.out.println(ConsoleColors.ORANGE + "PIZZA CRISP" + ConsoleColors.RESET);
+            System.out.println(ConsoleColors.WHITE + "Your Pizza. Your Way. Extra Crispy." + ConsoleColors.RESET);
+            System.out.println(ConsoleColors.ORANGE + "================================" + ConsoleColors.RESET);
             System.out.println();
-            System.out.println("===== PIZZA-LICIOUS =====");
+            System.out.println(ConsoleColors.ORANGE + "MAIN MENU" + ConsoleColors.RESET);
+            System.out.println(ConsoleColors.GRAY + "________________________________" + ConsoleColors.RESET);
+
+            System.out.println(ConsoleColors.ORANGE + "1) " + ConsoleColors.WHITE + "Start New order" + ConsoleColors.RESET);
+            System.out.println(ConsoleColors.ORANGE + "0) " + ConsoleColors.WHITE + "Exit" + ConsoleColors.RESET);
+            System.out.println(ConsoleColors.GRAY + "________________________________" + ConsoleColors.RESET);
             System.out.println();
 
-            System.out.println("1) New order");
-            System.out.println("0) Exit");
-            System.out.println();
-
-            System.out.print("Enter your choice: ");
+            System.out.print(ConsoleColors.YELLOW + "Enter your choice: " + ConsoleColors.RESET);
 
             // Checks if the customers input is not a whole number.
             // Uses .nextLine to clear the invalid input.
@@ -89,7 +95,9 @@ public class UserInterface {
         while (running) {
 
             System.out.println();
-            System.out.println("===== ORDER SCREEN =====");
+            System.out.println(ConsoleColors.ORANGE + "================================" + ConsoleColors.RESET);
+            System.out.println(ConsoleColors.ORANGE + "ORDER SCREEN" + ConsoleColors.RESET);
+            System.out.println(ConsoleColors.ORANGE + "================================" + ConsoleColors.RESET);
             System.out.println();
 
             // Checks if the order is empty before displaying the order details.
@@ -102,14 +110,14 @@ public class UserInterface {
                 System.out.println();
             }
 
-            System.out.println("1) Add Pizza");
-            System.out.println("2) Add Drink");
-            System.out.println("3) Add Garlic Knots");
-            System.out.println("4) Checkout");
-            System.out.println("0) Cancel Order");
+            System.out.println(ConsoleColors.ORANGE + "1) " + ConsoleColors.WHITE + "Add Pizza" + ConsoleColors.RESET);
+            System.out.println(ConsoleColors.ORANGE + "2) " + ConsoleColors.WHITE + "Add Drink" + ConsoleColors.RESET);
+            System.out.println(ConsoleColors.ORANGE + "3) " + ConsoleColors.WHITE + "Add Garlic Knots" + ConsoleColors.RESET);
+            System.out.println(ConsoleColors.ORANGE + "4) " + ConsoleColors.WHITE + "Checkout" + ConsoleColors.RESET);
+            System.out.println(ConsoleColors.ORANGE + "0) " + ConsoleColors.WHITE + "Cancel Order" + ConsoleColors.RESET);
             System.out.println();
 
-            System.out.print("Enter your choice: ");
+            System.out.print(ConsoleColors.YELLOW + "Enter your choice: " + ConsoleColors.RESET);
 
             // Checks for invalid input before reading the customers choice.
             if (!myScanner.hasNextInt()) {
