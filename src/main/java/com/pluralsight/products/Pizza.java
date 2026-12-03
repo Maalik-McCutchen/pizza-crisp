@@ -122,7 +122,7 @@ public class Pizza extends Product {
             cheese = "None";
         }
 
-        // This stream uses .filter and instanceof to find meat toppings.
+        // This stream uses .filter and instanceof to find regular toppings.
         // Uses .map to convert each topping to a string.
         // Finally uses .collect to join the toppings with commas.
         String regularTopping = toppings.stream()
