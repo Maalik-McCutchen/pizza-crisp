@@ -61,20 +61,13 @@
 
 ### Data and configuration
 
-<!-- OPTIONAL. Anything the program needs that is not code: data files and where they must sit, files the
-     program creates, a database script to run first, a settings file to edit (connection, port).
-     If there is nothing, delete this subsection, heading included.
-     Example:
-     - `inventory.csv` sits at the project root, next to `pom.xml`. The program reads it at start.
-     - `logs.txt` is created by the program at the project root on the first run. -->
-
--
+- The receipts folder is automatically created at the project root if it does not already exist.
+- No additional data files or manual configuration are required.
 
 ## Technologies Used
 
 - Java 17
 - IntelliJ IDEA
-<!-- Add anything else you used: a library, Maven plugins, an external tool. For a console app this list is short. That is fine. -->
 
 ## Demo
 
@@ -97,36 +90,64 @@
 
 ## A piece of code I am proud of
 
-<!-- Paste one short block of your own code (5 to 15 lines) between the three backticks, then write two
-     or three sentences: what it does and why you chose to write it that way. This is what you show on
-     demo day and what you talk about in an interview. -->
+- This code performs the same process four times but stores different types of toppings in separate String variables. 
+  It uses .filter with instanceof to separate the toppings by their type 
+  and .map to convert each topping into a String using toString. 
+  Finally, it uses .collect with Collectors.Joining to join the topping names together, separating them with commas.
 
-```java
 
+- I chose this piece of code because I liked how Streams worked and wanted to become more comfortable using them. 
+  Throughout my project, I implemented streams wherever I could to gain more practice in understanding of how they work.
+
+```
+String meats = toppings.stream()
+        .filter(topping -> topping instanceof Meat)
+        .map(topping -> topping.toString())
+        .collect(Collectors.joining(", "));
+
+String cheese = toppings.stream()
+        .filter(topping -> topping instanceof Cheese)
+        .map(topping -> topping.toString())
+        .collect(Collectors.joining(", "));
+
+String regularTopping = toppings.stream()
+        .filter(topping -> topping instanceof RegularTopping)
+        .map(topping -> topping.toString())
+        .collect(Collectors.joining(", "));
+
+String sauce = toppings.stream()
+        .filter(topping -> topping instanceof Sauce)
+        .map(topping -> topping.toString())
+        .collect(Collectors.joining(", "));
 ```
 
 ## Future Work
 
-<!-- What you would add or fix next, one bullet each. Unfinished bonuses belong here. -->
-
--
--
+- If I had more time I would love to do the bonus because I feel it would serve as a good challenge
+- I would do more unit testing to make sure the code is working as expected 
 
 ## Resources
 
-<!-- What helped you: the workbook, the week's hub pages, a tutorial, a documentation page. Real links. -->
-
 - Java YearUp Fall 2026 hub: <https://raymaroun.github.io/yearup-java-fall2026/>
--
+- https://www.geeksforgeeks.org/java/stream-in-java/
+- https://www.geeksforgeeks.org/java/java-8-streams-collectors-joining-method-with-examples/
+- https://www.geeksforgeeks.org/java/java-collectors/
+- https://www.geeksforgeeks.org/java/create-unique-files-with-timestamp-in-java/
+- https://www.geeksforgeeks.org/java/file-createnewfile-method-in-java-with-examples/
+- https://raymaroun.github.io/yearup-java-fall2026/week-08/reference/requirements-checklist.html
 
 ## Author
 
-<!-- Your name and, if you like, your GitHub profile link. For a team workshop, one line per person with what each one built. -->
-
-- **Your Name**
+- **Maalik McCutchen**
 
 ## Thanks
 
-<!-- Optional. The people who helped: the instructor, a classmate who debugged with you, a mentor. -->
+- Thank you to Raymond for providing so much feedback to me in my first capstone I have taken the steps even further
+  in this project due to your feedback, thank you!
 
-- Thank you to ... for ...
+- Thank you to Adrian for asking so many questions about your code. It has helped me test my own logic and think about situations I might not have thought about.
+
+- Thank you to Zion for asking for help when you're stuck. It helps me test my logic and work through problems together.
+
+- Thank you to Jamison for also asking questions and venting whenever you needed. It helped us find ways to 
+  encourage each other to keep going during this whole coding academy.
