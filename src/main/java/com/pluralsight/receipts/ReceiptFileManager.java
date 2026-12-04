@@ -65,9 +65,21 @@ public class ReceiptFileManager {
             // Uses FileWriter to create and write to the receipt file.
             FileWriter writer = new FileWriter(receiptsFile);
 
+            // Writes the restaurant name and slogan.
+            writer.write("================================\n");
+            writer.write("          PIZZA CRISP\n");
+            writer.write("Your Pizza. Your Way. Extra Crispy.\n");
+            writer.write("================================\n\n");
+
+            // Writes the order details heading.
+            writer.write("--------- ORDER DETAILS --------\n\n");
+
             // Writes the order details and total price to the receipt.
             writer.write(order.toString());
-            writer.write("\n\nOrder Total: $" + order.getTotal());
+            writer.write("\n\n--------------------------------\n");
+            writer.write("Order Total: $" + order.getTotal() + "\n");
+            writer.write("================================\n\n");
+            writer.write("Thank you for choosing PIZZA CRISP!\n");
 
             // Closes the writer after writing the receipt.
             writer.close();
