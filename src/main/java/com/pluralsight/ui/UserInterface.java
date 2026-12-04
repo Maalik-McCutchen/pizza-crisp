@@ -53,6 +53,13 @@ public class UserInterface {
 
             System.out.print(ConsoleColors.YELLOW + "Enter your choice: " + ConsoleColors.RESET);
 
+            // Hidden Easter egg for demo day.
+            if (myScanner.hasNext("potato")) {
+                myScanner.nextLine();
+                System.out.println(ConsoleColors.ORANGE + "\nPotato Sensei will remember this..." + ConsoleColors.RESET);
+                continue;
+            }
+
             // Checks if the customers input is not a whole number.
             // Uses .nextLine to clear the invalid input.
             // Uses continue to restart the loop and ask the customer again.
