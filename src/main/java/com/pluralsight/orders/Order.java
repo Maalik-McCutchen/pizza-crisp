@@ -47,6 +47,6 @@ public class Order {
     public String toString() {
         return products.stream()
                 .map(product -> product.toString())
-                .collect(Collectors.joining("\n"));
+                .collect(Collectors.joining("\n\n"));
     }
 }
