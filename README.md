@@ -84,9 +84,19 @@
      Optional GIF: LICEcap (free, Windows and Mac, <https://www.cockos.com/licecap/>) records a region of the
      screen straight to a .gif. Keep it under 10 seconds and under 10 MB, save it into `images`. -->
 
-![Main menu](images/menu.png)
+![Main menu](images/pizza-crisp-main-menu-demo.png)
 
-![One feature in action](images/feature.png)
+![Add Pizza](images/pizza-crisp-add-pizza-demo.gif)
+
+![Add Drink](images/pizza-crisp-add-drink-demo.gif)
+
+![Add Garlic Knot](images/pizza-crisp-add-garlic-knot-demo.gif)
+
+![Checkout](images/pizza-crisp-checkout-demo.gif)
+
+![Cancel Order](images/pizza-crisp-cancel-order-demo.gif)
+
+![Receipt](images/pizza-crisp-receipt-demo.png)
 
 ## A piece of code I am proud of
 
