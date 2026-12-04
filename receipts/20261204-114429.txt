@@ -1,0 +1,24 @@
+================================
+          PIZZA CRISP
+Your Pizza. Your Way. Extra Crispy.
+================================
+
+--------- ORDER DETAILS --------
+
+12-inch Pizza - $16.50
+Crust: Thick
+Meats: Extra Bacon
+Cheese: Mozzarella
+Regular Toppings: Onions, Pineapple
+Sauce: Marinara
+Stuffed Crust: Yes
+
+Garlic Knots - $1.50
+
+Medium Lemonade - $2.50
+
+--------------------------------
+Order Total: $20.50
+================================
+
+Thank you for choosing PIZZA CRISP!
