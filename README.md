@@ -135,6 +135,7 @@ String sauce = toppings.stream()
 
 - If I had more time I would love to do the bonus because I feel it would serve as a good challenge
 - I would do more unit testing to make sure the code is working as expected 
+- Add a back bottom if user didn't mean to select a bottom
 
 ## Resources
 
